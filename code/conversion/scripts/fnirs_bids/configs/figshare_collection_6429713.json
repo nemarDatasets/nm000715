@@ -1,0 +1,18 @@
+{
+ "exclude_regex": "Raw\\.zip!",
+ "session_regex": "/ses-([A-Za-z0-9_]+)/",
+ "subject_regex": "Short-Term_(tES/sub-S\\d+)/",
+ "group_regex": "bids compliant/([A-Za-z_-]+)/sub-",
+ "subjects_expected": 60,
+ "subjects_evidence": "four source BIDS datasets in 'bids compliant.zip' with their own participants.tsv: Expert-Novice 14, Learning_Curve 13, Long-Term_tES 21, Short-Term_tES 12 (= census subjects_stated 60); Short-Term_tES S1-S12 are a different cohort from Learning_Curve S1-S8 and are relabelled tESsubS1-tESsubS12",
+ "known_gaps": [
+  "Raw.zip is a second copy of the same recordings and was not converted; one raw file (Expert-Novice R9, FLSa, 50 Hz) has no counterpart in the authors' BIDS release and is not included",
+  "Session labels keep the source phase/condition codes without the underscore (e.g. 2S = sham, 2T = tRNS in the short-term tES crossover; 12Transfer, RetentionTransfer)"
+ ],
+ "participants_note": [
+  "The release holds four studies (column group): Expert-Novice, Learning_Curve (FLS-trained S and control C), Long-Term_tES (Sham/tDCS/tRNS in the label), Short-Term_tES (crossover sham/tRNS, labels tESsubS*).",
+  "Wavelengths differ by study (from the SNIRF probe): Expert-Novice and Learning_Curve 690/830 nm, tES studies 760/850 nm.",
+  "Demographic tables (EN-LC_Demographics.xlsx, tES_Demography_Long_tDCS_tRNS_Sham.csv) are in the source release and were not merged."
+ ],
+ "events_note": "trial_type 1 and 2 are the two stimulus codes stored in the source SNIRF files; their meaning is described in the associated paper. One recording (Learning_Curve S5, Retention) has no stimulus in the source."
+}

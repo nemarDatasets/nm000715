@@ -1,0 +1,1038 @@
+{
+ "id": "figshare_collection_6429713",
+ "qc_version": "qc-1",
+ "n_recordings": 469,
+ "n_read": 469,
+ "channels_per_recording": {
+  "64": 120,
+  "66": 14,
+  "72": 335
+ },
+ "n_subjects": 60,
+ "recordings_per_subject": {
+  "1": 15,
+  "2": 1,
+  "3": 3,
+  "5": 11,
+  "6": 1,
+  "12": 1,
+  "13": 22,
+  "14": 6
+ },
+ "channels_per_subject_max": {
+  "64": 13,
+  "66": 14,
+  "72": 33
+ },
+ "sources_used": {
+  "8": 469
+ },
+ "detectors_used": {
+  "23": 120,
+  "24": 14,
+  "27": 335
+ },
+ "sd_pairs": {
+  "32": 120,
+  "33": 14,
+  "36": 335
+ },
+ "wavelengths": {
+  "690,830": 134,
+  "760,850": 335
+ },
+ "channel_types_total": {
+  "raw": 32724
+ },
+ "channel_type_sets": {
+  "raw:66": 14,
+  "raw:64": 120,
+  "raw:72": 335
+ },
+ "short_pairs": {
+  "9": 14,
+  "8": 120,
+  "36": 335
+ },
+ "short_how": {
+  "3D distance < 15 mm": 469
+ },
+ "layout_signatures": 3,
+ "layout_main_share": 0.714,
+ "outlier_recordings": [
+  {
+   "file": "sub-A1/nirs/sub-A1_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "A1",
+   "why": [
+    "signal SD outlier (z=20.22)"
+   ]
+  },
+  {
+   "file": "sub-A2/nirs/sub-A2_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "A2",
+   "why": [
+    "signal SD outlier (z=20.65)"
+   ]
+  },
+  {
+   "file": "sub-C1/ses-Retention/nirs/sub-C1_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C1",
+   "why": [
+    "signal SD outlier (z=19.91)"
+   ]
+  },
+  {
+   "file": "sub-C1/ses-Transfer/nirs/sub-C1_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C1",
+   "why": [
+    "signal SD outlier (z=19.56)"
+   ]
+  },
+  {
+   "file": "sub-C2/ses-FLS/nirs/sub-C2_ses-FLS_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C2",
+   "why": [
+    "signal SD outlier (z=20.69)"
+   ]
+  },
+  {
+   "file": "sub-C3/ses-FLS/nirs/sub-C3_ses-FLS_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C3",
+   "why": [
+    "signal SD outlier (z=19.29)"
+   ]
+  },
+  {
+   "file": "sub-C3/ses-Retention/nirs/sub-C3_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C3",
+   "why": [
+    "signal SD outlier (z=20.23)"
+   ]
+  },
+  {
+   "file": "sub-C3/ses-Transfer/nirs/sub-C3_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C3",
+   "why": [
+    "signal SD outlier (z=19.53)"
+   ]
+  },
+  {
+   "file": "sub-C4/ses-FLS/nirs/sub-C4_ses-FLS_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C4",
+   "why": [
+    "signal SD outlier (z=19.1)"
+   ]
+  },
+  {
+   "file": "sub-C4/ses-Retention/nirs/sub-C4_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C4",
+   "why": [
+    "signal SD outlier (z=19.57)"
+   ]
+  },
+  {
+   "file": "sub-C4/ses-Transfer/nirs/sub-C4_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C4",
+   "why": [
+    "signal SD outlier (z=19.15)"
+   ]
+  },
+  {
+   "file": "sub-C5/ses-FLS/nirs/sub-C5_ses-FLS_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C5",
+   "why": [
+    "signal SD outlier (z=20.53)"
+   ]
+  },
+  {
+   "file": "sub-C5/ses-Retention/nirs/sub-C5_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C5",
+   "why": [
+    "signal SD outlier (z=19.9)"
+   ]
+  },
+  {
+   "file": "sub-C5/ses-Transfer/nirs/sub-C5_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "C5",
+   "why": [
+    "signal SD outlier (z=20.14)"
+   ]
+  },
+  {
+   "file": "sub-R1/nirs/sub-R1_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R1",
+   "why": [
+    "signal SD outlier (z=20.63)"
+   ]
+  },
+  {
+   "file": "sub-R10/nirs/sub-R10_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R10",
+   "why": [
+    "signal SD outlier (z=21.22)"
+   ]
+  },
+  {
+   "file": "sub-R11/nirs/sub-R11_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R11",
+   "why": [
+    "signal SD outlier (z=18.77)"
+   ]
+  },
+  {
+   "file": "sub-R12/nirs/sub-R12_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R12",
+   "why": [
+    "signal SD outlier (z=19.76)"
+   ]
+  },
+  {
+   "file": "sub-R2/nirs/sub-R2_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R2",
+   "why": [
+    "signal SD outlier (z=16.04)"
+   ]
+  },
+  {
+   "file": "sub-R3/nirs/sub-R3_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R3",
+   "why": [
+    "signal SD outlier (z=21.95)"
+   ]
+  },
+  {
+   "file": "sub-R4/nirs/sub-R4_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R4",
+   "why": [
+    "signal SD outlier (z=20.97)"
+   ]
+  },
+  {
+   "file": "sub-R5/nirs/sub-R5_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R5",
+   "why": [
+    "signal SD outlier (z=19.63)"
+   ]
+  },
+  {
+   "file": "sub-R6/nirs/sub-R6_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R6",
+   "why": [
+    "signal SD outlier (z=20.96)"
+   ]
+  },
+  {
+   "file": "sub-R7/nirs/sub-R7_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R7",
+   "why": [
+    "signal SD outlier (z=19.12)"
+   ]
+  },
+  {
+   "file": "sub-R8/nirs/sub-R8_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R8",
+   "why": [
+    "signal SD outlier (z=19.68)"
+   ]
+  },
+  {
+   "file": "sub-R9/nirs/sub-R9_task-ExpNovPatternCutting_nirs.snirf",
+   "subject": "R9",
+   "why": [
+    "signal SD outlier (z=18.79)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-1/nirs/sub-S1_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=21.08)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-10/nirs/sub-S1_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=21.09)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-11/nirs/sub-S1_ses-11_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=20.98)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-12/nirs/sub-S1_ses-12_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=20.78)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-2/nirs/sub-S1_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=21.28)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-3/nirs/sub-S1_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=22.05)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-4/nirs/sub-S1_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=20.96)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-5/nirs/sub-S1_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=20.75)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-6/nirs/sub-S1_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=21.63)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-7/nirs/sub-S1_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=20.89)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-8/nirs/sub-S1_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=20.36)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-9/nirs/sub-S1_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=21.26)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-Retention/nirs/sub-S1_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=20.48)"
+   ]
+  },
+  {
+   "file": "sub-S1/ses-Transfer/nirs/sub-S1_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S1",
+   "why": [
+    "signal SD outlier (z=21.28)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-1/nirs/sub-S2_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=21.39)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-10/nirs/sub-S2_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.17)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-11/nirs/sub-S2_ses-11_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=19.87)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-12/nirs/sub-S2_ses-12_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.39)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-2/nirs/sub-S2_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.78)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-3/nirs/sub-S2_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=19.48)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-4/nirs/sub-S2_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.24)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-5/nirs/sub-S2_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.64)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-6/nirs/sub-S2_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.13)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-7/nirs/sub-S2_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=19.08)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-8/nirs/sub-S2_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.26)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-9/nirs/sub-S2_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.44)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-Retention/nirs/sub-S2_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=19.58)"
+   ]
+  },
+  {
+   "file": "sub-S2/ses-Transfer/nirs/sub-S2_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S2",
+   "why": [
+    "signal SD outlier (z=20.56)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-1/nirs/sub-S3_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.48)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-10/nirs/sub-S3_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.67)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-2/nirs/sub-S3_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.86)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-3/nirs/sub-S3_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.54)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-4/nirs/sub-S3_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=20.52)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-5/nirs/sub-S3_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=20.14)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-6/nirs/sub-S3_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=20.53)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-7/nirs/sub-S3_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.57)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-8/nirs/sub-S3_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.59)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-9/nirs/sub-S3_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.72)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-Retention/nirs/sub-S3_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=19.13)"
+   ]
+  },
+  {
+   "file": "sub-S3/ses-Transfer/nirs/sub-S3_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S3",
+   "why": [
+    "signal SD outlier (z=18.92)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-1/nirs/sub-S4_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.27)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-10/nirs/sub-S4_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.61)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-11/nirs/sub-S4_ses-11_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.34)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-2/nirs/sub-S4_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=20.55)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-3/nirs/sub-S4_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.55)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-4/nirs/sub-S4_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.51)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-5/nirs/sub-S4_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.39)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-6/nirs/sub-S4_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.68)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-7/nirs/sub-S4_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.51)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-8/nirs/sub-S4_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.05)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-9/nirs/sub-S4_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.09)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-Retention/nirs/sub-S4_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=19.5)"
+   ]
+  },
+  {
+   "file": "sub-S4/ses-Transfer/nirs/sub-S4_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S4",
+   "why": [
+    "signal SD outlier (z=18.64)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-1/nirs/sub-S5_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.22)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-10/nirs/sub-S5_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=18.49)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-11/nirs/sub-S5_ses-11_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.42)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-12/nirs/sub-S5_ses-12_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.61)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-2/nirs/sub-S5_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.29)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-3/nirs/sub-S5_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.28)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-4/nirs/sub-S5_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=19.13)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-5/nirs/sub-S5_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=19.89)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-6/nirs/sub-S5_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=18.83)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-7/nirs/sub-S5_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.22)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-8/nirs/sub-S5_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.1)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-9/nirs/sub-S5_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=19.72)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-Retention/nirs/sub-S5_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.0)"
+   ]
+  },
+  {
+   "file": "sub-S5/ses-Transfer/nirs/sub-S5_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S5",
+   "why": [
+    "signal SD outlier (z=20.46)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-1/nirs/sub-S6_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.5)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-10/nirs/sub-S6_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.47)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-11/nirs/sub-S6_ses-11_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.87)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-2/nirs/sub-S6_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.32)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-3/nirs/sub-S6_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.67)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-4/nirs/sub-S6_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.19)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-5/nirs/sub-S6_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=21.27)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-6/nirs/sub-S6_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.77)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-7/nirs/sub-S6_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=19.77)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-8/nirs/sub-S6_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.56)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-9/nirs/sub-S6_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.25)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-RetentionTrials3/nirs/sub-S6_ses-RetentionTrials3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.55)"
+   ]
+  },
+  {
+   "file": "sub-S6/ses-Transfer/nirs/sub-S6_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S6",
+   "why": [
+    "signal SD outlier (z=20.1)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-1/nirs/sub-S7_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.33)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-10/nirs/sub-S7_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=20.85)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-11/nirs/sub-S7_ses-11_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.1)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-12/nirs/sub-S7_ses-12_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.35)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-2/nirs/sub-S7_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.78)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-3/nirs/sub-S7_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.01)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-4/nirs/sub-S7_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.58)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-5/nirs/sub-S7_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=20.85)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-6/nirs/sub-S7_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.43)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-7/nirs/sub-S7_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.0)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-8/nirs/sub-S7_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.33)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-9/nirs/sub-S7_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.4)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-Retention/nirs/sub-S7_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=21.14)"
+   ]
+  },
+  {
+   "file": "sub-S7/ses-Transfer/nirs/sub-S7_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S7",
+   "why": [
+    "signal SD outlier (z=20.69)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-1/nirs/sub-S8_ses-1_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=21.57)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-10/nirs/sub-S8_ses-10_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.7)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-11/nirs/sub-S8_ses-11_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=21.04)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-12/nirs/sub-S8_ses-12_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.67)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-2/nirs/sub-S8_ses-2_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.95)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-3/nirs/sub-S8_ses-3_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=21.07)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-4/nirs/sub-S8_ses-4_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=21.19)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-5/nirs/sub-S8_ses-5_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.76)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-6/nirs/sub-S8_ses-6_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.69)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-7/nirs/sub-S8_ses-7_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.38)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-8/nirs/sub-S8_ses-8_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.86)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-9/nirs/sub-S8_ses-9_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.96)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-Retention/nirs/sub-S8_ses-Retention_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.4)"
+   ]
+  },
+  {
+   "file": "sub-S8/ses-Transfer/nirs/sub-S8_ses-Transfer_task-LearningCurvePatternCutting_nirs.snirf",
+   "subject": "S8",
+   "why": [
+    "signal SD outlier (z=20.84)"
+   ]
+  },
+  {
+   "file": "sub-tDCSL5/ses-5b/nirs/sub-tDCSL5_ses-5b_task-LongTermtESPatternCutting_nirs.snirf",
+   "subject": "tDCSL5",
+   "why": [
+    "low SCI (z=-6.9)"
+   ]
+  },
+  {
+   "file": "sub-tDCSL7/ses-1/nirs/sub-tDCSL7_ses-1_task-LongTermtESPatternCutting_nirs.snirf",
+   "subject": "tDCSL7",
+   "why": [
+    "signal SD outlier (z=4.46)"
+   ]
+  }
+ ],
+ "n_outlier_recordings": 136,
+ "outlier_subjects": [],
+ "channel_stats_overall": {
+  "n_channels_total": 32724,
+  "pct_channels_flat_gt50": 0.0,
+  "pct_channels_nan_gt50": 0.0,
+  "pct_channels_saturated_gt5": 0.0,
+  "sci_median_of_recordings": 0.772873,
+  "cardiac_frac_median_of_recordings": 0.064228,
+  "note": "cardiac_frac = Welch power 0.8-1.8 Hz / power 0.01-min(fs/2,5) Hz per channel (None when fs <= 3.6 Hz); SCI = correlation of the two wavelengths band-passed 0.7-1.5 Hz per source-detector pair (raw/OD only)."
+ },
+ "layout_flags": [
+  "3 channel layouts; main layout in 71% of recordings; 134 recordings differ (134 with another channel count); 0 subjects have >1 layout",
+  "wavelength sets vary: {\"690,830\": 134, \"760,850\": 335}",
+  "3 different channel-type mixes across recordings"
+ ],
+ "layout_verdict": "VARIES",
+ "plots": [
+  "channels_distribution.png",
+  "channels_quality.png",
+  "channels_sd_heatmap.png"
+ ]
+}

@@ -60,3 +60,9 @@ Labeled Datasets using functional near infrared spectroscopic recordings on a si
 - Raw.zip is a second copy of the same recordings and was not converted; one raw file (Expert-Novice R9, FLSa, 50 Hz) has no counterpart in the authors' BIDS release and is not included.
 - Session labels keep the source phase/condition codes without the underscore (e.g. 2S = sham, 2T = tRNS in the short-term tES crossover; 12Transfer, RetentionTransfer).
 
+## Source data, code and quality checks (version 1.0.1)
+
+- sourcedata/figshare_6429713/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
+- code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
+- sourcedata/paper/10.1038_s41597-023-02603-3.pdf: open-access PDF of the paper (CC-BY).

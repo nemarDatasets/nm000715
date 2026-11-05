@@ -1,0 +1,9 @@
+Paper: Assessment of Surgical Tasks Using Neuroimaging Dataset (ASTaUND)
+DOI: https://doi.org/10.1038/s41597-023-02603-3
+Journal / year: Scientific Data 2023
+File: 10.1038_s41597-023-02603-3.pdf (sha256 272cff4ad2d0ccbbdcf8827b0a662115bc79cf65945a55a76edd714b4cb1791a, 2388600 bytes)
+Downloaded from: https://www.nature.com/articles/s41597-023-02603-3.pdf (final URL https://www.nature.com/articles/s41597-023-02603-3.pdf?error=cookies_not_supported&code=fdd0f9a0-5a92-4491-a368-9d2e1421ed40)
+Version: publishedVersion
+Licence: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.
+Source of the licence statement: OpenAlex work https://openalex.org/W4387640513 location http://dx.doi.org/10.1038/s41597-023-02603-3 field "license" = 'cc-by'; retrieved 2026-11-05T11:12:00Z.
+The PDF is included unchanged. Please cite the paper; the licence terms above apply to this file.
