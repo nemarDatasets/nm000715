@@ -1,3 +1,8 @@
+1.0.2
+  - sourcedata/figshare_6429713/: 1 original files added that the first privacy screen had left out by a false positive (e-mail addresses, variable names and keywords in program code, task scripts and documentation are the authors' text, not participant identifiers); MANIFEST.tsv, EXCLUDED.tsv and sourcedata/README updated (4 files, 0 left out).
+  - code/, code/qc/ refreshed; code/processing/ (config.py + fnirs_pipeline.py, one-command fNIRS processing) added or refreshed.
+  - Name changed to "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)" (was "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)").
+
 1.0.1
   - sourcedata/ added: the original release files exactly as downloaded (3 files, 3,183,743,750 bytes; 1 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
   - code/ added: converter snapshot f39c2bb7ec, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.

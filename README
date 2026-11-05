@@ -1,4 +1,4 @@
-# Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)
+# fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)
 
 Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
 
@@ -60,9 +60,10 @@ Labeled Datasets using functional near infrared spectroscopic recordings on a si
 - Raw.zip is a second copy of the same recordings and was not converted; one raw file (Expert-Novice R9, FLSa, 50 Hz) has no counterpart in the authors' BIDS release and is not included.
 - Session labels keep the source phase/condition codes without the underscore (e.g. 2S = sham, 2T = tRNS in the short-term tES crossover; 12Transfer, RetentionTransfer).
 
-## Source data, code and quality checks (version 1.0.1)
+## Source data, code and quality checks (version 1.0.2)
 
 - sourcedata/figshare_6429713/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
+- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
 - sourcedata/paper/10.1038_s41597-023-02603-3.pdf: open-access PDF of the paper (CC-BY).

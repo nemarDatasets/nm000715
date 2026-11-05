@@ -150,24 +150,39 @@ DATE_RX = [re.compile(r'(?<!\d)(?:19|20)\d\d[-_/.](?:0[1-9]|1[0-2])[-_/.]\d\d(?!
            re.compile(r'(?<!\d)\d{1,2}[./-](?:0?[1-9]|1[0-2])[./-](?:19|20)\d\d(?!\d)'),
            re.compile(r'(?i)\b\d{1,2}[- ](?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*[- ](?:19|20)?\d\d\b')]
 # NIRx/Hitachi/Shimadzu header fields that hold a person's name (value non-empty -> direct identifier)
-NAME_FIELD = re.compile(r'(?im)^\s*(?:subject\s*name|patient\s*name|name\s*of\s*subject|operator\s*name|first\s*name|last\s*name|'
-                        r'surname|given\s*name|name)[ \t]*[=:,\t][ \t]*"?([^"\r\n,\t]{2,})')
+NAME_FIELD = re.compile(r'(?im)^[ \t]*(?:(?:subject|patient|participant|operator)[ _]?name|name[ _]of[ _]subject|first[ _]?name|'
+                        r'last[ _]?name|surname|given[ _]?name)[ \t]*[=:,\t][ \t]*"?([^"\r\n,\t]{2,})|^[ \t]*name[ \t]*[=,][ \t]*"?([^"\r\n,\t]{2,})"?[ \t]*,?[ \t]*$')
 NAME_EMPTY = re.compile(r'(?i)^(n/?a|none|unknown|anonymous|anon|x+|-+|\?+|0|default|subject|participant|test|\s*)$')
 MAX_TEXT = 64 << 20
 MAX_MEMBER = 512 << 20
 
 
-def scan_text_blob(txt, tokens, is_doc):
-    """reason classes found in a text (never the values)."""
+CODE_EXT = {'.m', '.py', '.r', '.rmd', '.ipynb', '.js', '.sh', '.bat', '.psyexp', '.html', '.htm', '.c', '.cpp', '.h', '.java',
+            '.jl', '.ps1', '.tex', '.bib', '.yaml', '.yml', '.cfg', '.ini', '.lua', '.pl', '.mlx', '.sql', '.css', '.ts', '.go',
+            '.rs', '.cs', '.vb', '.osexp', '.opensesame', '.sce', '.pcl', '.ebs', '.ebs2', '.es', '.es2', '.exp', '.toml', '.qmd'}
+NAME_EXT = {'.csv', '.tsv', '.txt', '.hdr', '.inf', '.evt', '.dat', '', '.log', '.set_'}
+
+
+def doc_or_code(name):
+    # version-control metadata of the authors' code (.git/config, .git/logs: developer names / e-mails) counts as code
+    parts = name.replace('\\', '/').split('/')
+    return (bool(DOC_NAME.search(os.path.basename(name))) or os.path.splitext(name.lower())[1] in CODE_EXT
+            or any(p in ('.git', '.svn', '.hg') for p in parts[:-1]))
+
+
+def scan_text_blob(txt, tokens, is_doc, names=False):
+    """reason classes found in a text (never the values). In documentation / program code an e-mail address, phone number or
+    identifier keyword is the authors' text (contact, variable names), counted as *_doc and not excluding; person-name header
+    fields are only read in data/header text files (names=True)."""
     r = Counter()
     for m in EMAIL.finditer(txt):
         if not ALLOW_EMAIL.search(m.group(0)):
             r['email_doc' if is_doc else 'email'] += 1
-    r['phone'] += len(PHONE.findall(txt))
-    r['keyword'] += len(KEYWORD.findall(txt))
-    if not is_doc:
+    r['phone_doc' if is_doc else 'phone'] += len(PHONE.findall(txt))
+    r['keyword_doc' if is_doc else 'keyword'] += len(KEYWORD.findall(txt))
+    if names and not is_doc:
         for m in NAME_FIELD.finditer(txt[:1 << 20]):
-            v = m.group(1).strip()
+            v = (m.group(1) or m.group(2) or '').strip()
             # codes with digits (Subject01, P003) are not names; pseudonymised codes are caught as forbidden tokens
             if not NAME_EMPTY.match(v) and not re.search(r'\d', v) and re.search(r'[A-Za-z]{2,}', v):
                 r['name_field'] += 1
@@ -281,7 +296,7 @@ def exif_camera(b):
 def screen_bytes(name, data, tokens, depth=0):
     """reasons for one file given its bytes (archives recurse one level, members screened by their own type)."""
     ext = os.path.splitext(name.lower())[1]
-    is_doc = bool(DOC_NAME.search(os.path.basename(name)))
+    is_doc = doc_or_code(name)
     r = Counter()
     r.update(scan_text_blob(name, tokens, True))  # the path itself (dates in names counted too)
     if ext in MEDIA_EXCLUDE:
@@ -328,13 +343,14 @@ def screen_bytes(name, data, tokens, depth=0):
             pass
     if ext in MAT_EXT:
         asc, u16 = mat_strings(data)
-        r.update(scan_binary_text(asc, tokens))       # ascii runs of numeric arrays: noise-safe rules only
-        r16 = scan_text_blob(u16, tokens, False)      # MATLAB char arrays (UTF-16): real text
-        r16.pop('date', None)
-        r16.pop('phone', None)
-        r.update(r16)
+        rb = scan_binary_text(asc, tokens)            # ascii runs of numeric arrays: noise-safe rules only
+        if rb.get('email') and re.search(r'hmr[RS]_|procStream|fcall', asc):
+            # Homer2/3 processing streams embed the function help text, with the developers' contact addresses
+            rb['email_doc'] = rb.pop('email')
+        r.update(rb)
+        r.update(scan_binary_text(u16, tokens))       # UTF-16 runs: char arrays, but also byte pairs of numeric arrays
         return r, 'mat'
-    if ext in EDF_EXT:
+    if ext in EDF_EXT and (data[:8] == b'0       ' or data[:8] == b'\xffBIOSEMI'):   # European Data Format / BDF only
         r.update(edf_header(data[:256]))
         try:
             hl = int(data[184:192].decode('ascii').strip())
@@ -356,7 +372,7 @@ def screen_bytes(name, data, tokens, depth=0):
             txt = data[:MAX_TEXT].decode('utf-8')
         except UnicodeDecodeError:
             txt = data[:MAX_TEXT].decode('latin-1', 'replace')
-        r.update(scan_text_blob(txt, tokens, is_doc))
+        r.update(scan_text_blob(txt, tokens, is_doc, names=ext in NAME_EXT))
         return r, 'text'
     r.update(scan_binary_text(ascii_strings(data[:MAX_TEXT], 6), tokens))
     return r, 'binary'
@@ -716,6 +732,12 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
         if os.path.exists(os.path.join(qd, b)):
             code_files.append((f'code/qc/{b}', os.path.join(qd, b)))
     rep['qc'] = os.path.exists(os.path.join(qd, 'units.json'))
+    # one-command processing (MNE-BIDS-Pipeline has no fNIRS channel types: same-style config + fnirs_pipeline.py)
+    proc = processing_config(pid, tree, qd)
+    wfile(files_dir, 'code/processing/config.py', proc)
+    wfile(files_dir, 'code/processing/fnirs_pipeline.py', open(os.path.join(HERE, 'fnirs_pipeline.py'), encoding='utf-8').read())
+    wfile(files_dir, 'code/processing/README', PROC_README)
+    rep['processing'] = True
     # privacy screen of every new file; failing files are left out (listed)
     left = []
     for tp, p in code_files:
@@ -748,6 +770,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
                    '- pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.',
                    '- review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.',
                    '- qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv, PNG plots); see qc/README.',
+                   '- processing/: config.py (MNE-BIDS-Pipeline-style settings) + fnirs_pipeline.py: one-command processing into derivatives/.',
                    '- summary.json: conversion summary written by the converter.']
     if left:
         readme_code.append(f'- Left out by the privacy screen ({len(left)} files): ' + '; '.join(f'{a} ({",".join(b)})' for a, b in left)[:1500])
@@ -759,6 +782,13 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     readme = show(tree, base, 'README') or open(os.path.join(tree, 'README'), encoding='utf-8').read()
     changes = show(tree, base, 'CHANGES')
     ddj = json.loads(show(tree, base, 'dataset_description.json') or open(os.path.join(tree, 'dataset_description.json')).read())
+    new_name = lookup_name(pid)
+    old_name = ddj.get('Name')
+    if new_name and new_name != old_name:
+        ddj['Name'] = new_name
+        rep['name_changed'] = [old_name, new_name]
+        if readme.startswith('# ' + (old_name or '') + '\n'):
+            readme = '# ' + new_name + '\n' + readme[len('# ' + old_name + '\n'):]
     cur = current_version(changes) or '1.0.0'
     new = bump(cur)
     rep['version_from'], rep['version_to'] = cur, new
@@ -776,6 +806,31 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
         entry.append(f'  - sourcedata/paper/ added: open-access PDF of the paper (licence {paper["licence"]}, see paper/LICENSE.txt).')
     if rep['qc']:
         entry.append(f'  - code/qc/ added: {qc_line}.')
+    entry.append('  - code/processing/ added: config.py (MNE-BIDS-Pipeline-style settings for this dataset) and fnirs_pipeline.py: '
+                 'one command (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`) runs optical density, '
+                 'scalp-coupling index, TDDR, Beer-Lambert law, band-pass, epochs and evoked responses into derivatives/.')
+    if rep.get('name_changed'):
+        entry.append(f'  - Name changed to "{rep["name_changed"][1]}" (was "{rep["name_changed"][0]}").')
+    prev_man = show(tree, base, f'sourcedata/{srcname}/MANIFEST.tsv')
+    if prev_man is not None:
+        # amendment of an earlier enrich commit: list what changed in sourcedata/ instead of 'added'
+        old = {l.split('\t', 1)[0] for l in prev_man.splitlines()[1:] if l.strip()}
+        now = {r[0] for r in man_rows}
+        rep['amend_readded'] = len(now - old)
+        rep['amend_removed'] = len(old - now)
+        entry = [f'{new}', f'  - sourcedata/{srcname}/: {len(now - old)} original files added that the first privacy screen had left out '
+                 'by a false positive (e-mail addresses, variable names and keywords in program code, task scripts and documentation '
+                 'are the authors\' text, not participant identifiers); MANIFEST.tsv, EXCLUDED.tsv and sourcedata/README updated '
+                 f'({rep["sourcedata_files"]} files, {rep["excluded"]} left out).']
+        if len(old - now):
+            entry.append(f'  - {len(old - now)} files no longer listed (see EXCLUDED.tsv).')
+        if paper.get('decision') == 'included' and show(tree, base, f'sourcedata/paper/{paper["pdf"]}') is None:
+            entry.append(f'  - sourcedata/paper/ added: open-access PDF of the paper (licence {paper["licence"]}, see paper/LICENSE.txt).')
+        entry.append('  - code/, code/qc/ refreshed; code/processing/ (config.py + fnirs_pipeline.py, one-command fNIRS processing) added or refreshed.')
+        if rep.get('name_changed'):
+            entry.append(f'  - Name changed to "{rep["name_changed"][1]}" (was "{rep["name_changed"][0]}").')
+        if not rep.get('amend_readded') and not rep.get('amend_removed'):
+            entry[1] = f'  - sourcedata/{srcname}/ unchanged ({rep["sourcedata_files"]} files).'
     if changes:
         ch_new = '\n'.join(entry) + '\n\n' + changes.lstrip('\n')
     else:
@@ -785,6 +840,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
            f'- sourcedata/{srcname}/: the original release files exactly as downloaded (see sourcedata/README for origin, '
            'retrieval date, checksums, licence and the files left out by the privacy screen).',
            '- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.',
+           '- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.',
            f'- code/qc/: {qc_line or "not available"}.']
     if paper.get('decision') == 'included':
         add.append(f'- sourcedata/paper/{paper["pdf"]}: open-access PDF of the paper ({paper["licence"]}).')
@@ -815,6 +871,79 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     with open(os.path.join(stage, 'report.json'), 'w') as fh:
         json.dump(rep, fh, indent=1)
     return rep
+
+
+NAMES = f'{R6}/names/names.tsv'
+
+
+def lookup_name(pid):
+    try:
+        for r in csv.DictReader(open(NAMES, encoding='utf-8'), delimiter='\t'):
+            if r['dataset_id'] == pid and r.get('new_name', '').strip():
+                return r['new_name'].strip()
+    except OSError:
+        pass
+    return None
+
+
+PROC_README = '''# code/processing: one-command fNIRS processing
+
+MNE-BIDS-Pipeline (https://mne.tools/mne-bids-pipeline) only processes MEG/EEG (ch_types meg, mag, grad, eeg), so this
+copy carries a config file in the same style (config.py) and a small runner built on MNE / MNE-BIDS:
+
+    pip install mne mne-bids h5py          # optional: mne-nirs for short-channel regression
+    python code/processing/fnirs_pipeline.py --config code/processing/config.py
+
+Steps per recording: read with mne_bids, raw intensity -> optical density, scalp-coupling index (channels below
+sci_threshold marked bad), TDDR motion correction, modified Beer-Lambert law (ppf), optional short-channel regression,
+band-pass l_freq..h_freq, events from events.tsv, epochs (epochs_tmin..epochs_tmax, baseline) and evoked responses.
+Outputs go to derivatives/fnirs-pipeline/ (raw *_proc-haemo_raw.fif, *_epo.fif, *_ave.fif, *_qc.json, summary.json).
+config.py lists this dataset's tasks and event types; edit it (conditions, windows, filters) for a given analysis.
+'''
+
+
+def processing_config(pid, tree, qd):
+    tasks, ttypes, types = set(), Counter(), Counter()
+    for fn in glob.glob(os.path.join(tree, 'sub-*', '**', '*_nirs.snirf'), recursive=True):
+        m = re.search(r'_task-([A-Za-z0-9]+)', os.path.basename(fn))
+        if m:
+            tasks.add(m.group(1))
+    for fn in glob.glob(os.path.join(tree, 'sub-*', '**', '*_events.tsv'), recursive=True)[:400]:
+        try:
+            for r in csv.DictReader(open(fn, encoding='utf-8'), delimiter='\t'):
+                if r.get('trial_type') not in (None, '', 'n/a'):
+                    ttypes[r['trial_type']] += 1
+        except (OSError, csv.Error, UnicodeDecodeError):
+            pass
+    short = False
+    hb = False
+    try:
+        c = json.load(open(os.path.join(qd, 'channels.json')))
+        short = any(k not in ('0', 'None') for k in c.get('short_pairs', {}))
+        tc = c.get('channel_types_total', {})
+        hb = bool(tc) and not any(k in tc for k in ('raw', 'od'))
+    except (OSError, ValueError):
+        pass
+    conds = [k for k, _ in ttypes.most_common(40)]
+    rest = bool(tasks) and all(re.search(r'(?i)rest', t) for t in tasks)
+    L = [f'# MNE-BIDS-Pipeline-style settings for {pid} (generated by the enrich lane; edit for your analysis).',
+         '# Run: python code/processing/fnirs_pipeline.py --config code/processing/config.py', '',
+         "bids_root = '../..'                 # this deposit's root, relative to this file",
+         'deriv_root = None                   # default: <bids_root>/derivatives/fnirs-pipeline',
+         "subjects = 'all'", "sessions = 'all'",
+         f'task = {sorted(tasks)!r}' if len(tasks) != 1 else f'task = {sorted(tasks)[0]!r}',
+         "runs = 'all'",
+         f'conditions = {conds!r}' + ('   # trial_type values in events.tsv' if conds else '   # no trial_type values in events.tsv'),
+         f'task_is_rest = {rest}',
+         'epochs_tmin = -5.0', 'epochs_tmax = 15.0', 'baseline = (None, 0)',
+         'l_freq = 0.01', 'h_freq = 0.5',
+         'sci_threshold = 0.5                 # scalp-coupling index; only applied to raw intensity / OD data',
+         'tddr = True', 'ppf = 6.0',
+         f'short_channel_regression = {short}   # needs mne-nirs; {"short channels found by code/qc" if short else "no short channels found by code/qc"}',
+         'reject = None',
+         f'hb_already = {hb}                 # True: the files hold HbO/HbR already (OD / Beer-Lambert steps skipped)',
+         'n_jobs = 1', '']
+    return '\n'.join(L)
 
 
 def qc_readme(u, c):
