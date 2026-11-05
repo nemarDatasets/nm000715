@@ -1,0 +1,86 @@
+{
+  "version": "2.0",
+  "pipeline_stage": "validated",
+  "authors": {
+    "Kamat, Anil": {
+      "orcid": "0000-0003-2221-4360"
+    },
+    "Eastmond, Condell": {
+      "orcid": "0009-0007-4971-7802"
+    },
+    "Gao, Yuanyuan": {},
+    "Nemani, Arun": {},
+    "Yanik, Erim": {},
+    "Cavuoto, Lora": {},
+    "Hackett, Matthew": {},
+    "Norfleet, Jack": {
+      "orcid": "0000-0001-8643-0973"
+    },
+    "Schwaitzberg, Steven": {},
+    "De, Suvranu": {},
+    "Intes, Xavier": {}
+  },
+  "related_identifiers": [
+    {
+      "identifier": "10.6084/m9.figshare.c.6429713",
+      "identifier_type": "DOI",
+      "relation_type": "IsDerivedFrom"
+    },
+    {
+      "identifier": "10.1038/s41597-023-02603-3",
+      "identifier_type": "DOI",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://github.com/nemarDatasets/nm000715",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    },
+    {
+      "identifier": "https://nemar.org/dataset/nm000715",
+      "identifier_type": "URL",
+      "relation_type": "IsDescribedBy"
+    }
+  ],
+  "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)",
+  "license": "CC-BY-4.0",
+  "dataset_type": "raw",
+  "resource_type_general": "Dataset",
+  "modalities": [
+    "nirs"
+  ],
+  "resource_type_specific": "fNIRS Dataset",
+  "sizes": [
+    "3.88 GB (470 files)"
+  ],
+  "formats": [
+    ".json",
+    ".snirf",
+    ".tsv"
+  ],
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings from 60 participants performing simulated laparoscopic surgical training tasks (pattern cutting). It covers four studies: expert-novice comparison, learning curve, and long-term and short-term transcranial electrical stimulation (tES). Data are provided in BIDS-NIRS format as SNIRF files with continuous-wave intensity signals and task events.",
+  "methods_description": "Continuous-wave fNIRS was recorded during simulated laparoscopic pattern cutting tasks. The expert-novice and learning curve studies used 690/830 nm wavelengths, and the tES studies used 760/850 nm. The tES studies included sham, tDCS and tRNS conditions. Raw SNIRF files were converted to BIDS-NIRS without filtering or resampling.",
+  "keywords": [
+    {
+      "term": "fNIRS"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
+      "term": "laparoscopic surgery training"
+    },
+    {
+      "term": "pattern cutting"
+    },
+    {
+      "term": "transcranial electrical stimulation"
+    },
+    {
+      "term": "motor learning"
+    }
+  ],
+  "source_hash": "b9772a8e7d47de8175fb40bc71c6bb18b9ed49d4bebcef5ecff878fda7235376"
+}
