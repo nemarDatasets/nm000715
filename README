@@ -71,3 +71,7 @@ Labeled Datasets using functional near infrared spectroscopic recordings on a si
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
 - sourcedata/paper/10.1038_s41597-023-02603-3.pdf: open-access PDF of the paper (CC-BY).
+
+## Reproducing the corrected copy
+
+- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/subject_map.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.

@@ -13,7 +13,7 @@ import sys
 import tarfile
 import zipfile
 
-PYLIB = '/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103/containers/pylib'
+PYLIB = ''  # portable deposit: install requirements.txt; no campaign fallback
 ARCH_RX = re.compile(r'(?i)\.(zip|7z|rar|tar|tgz|tar\.gz|tar\.bz2|tbz2|tar\.xz|txz)$')
 
 
@@ -111,6 +111,9 @@ def extract_many(path, members, work, name=None):
                         shutil.copyfileobj(src, f, 8 << 20)
                     os.replace(dst + '.part', dst)
                     out[m.name] = dst
+                    want.discard(m.name)
+                    if not want:
+                        break       # all wanted members written: do not gunzip the rest (dryad_gxd2547xn)
     missing = [m for m in members if m not in out]
     if missing:
         raise FileNotFoundError(f'{len(missing)} members not extracted from {os.path.basename(path)}')
@@ -170,9 +173,37 @@ class Stager:
         mem = set(self.members(parts[:-1]))
         pre = '!'.join(parts[:-1]) + '!'
         out = []
+        missing = []
         for e in exts:
             for c in (stem + e, stem + e.upper()):
                 if c in mem:
                     out.append(pre + c)
                     break
+            else:
+                missing.append(e)
+        arch = parts[-2]
+        if missing and re.sub(r'(?i)\.zip$', '', os.path.basename(arch)) == os.path.basename(parts[-1]):
+            # single-file zip '<stem>.wl1.zip' holding only '<stem>.wl1' (github_gmgiorjiani): the other files of
+            # the set sit next to the zip, plain ('<stem>.hdr') or zipped one per file ('<stem>.wl2.zip!<stem>.wl2')
+            d = os.path.dirname(arch)
+            b = os.path.basename(stem)
+            outer = parts[:-2]
+            up = set(self.members(outer)) if outer else None
+            opre = '!'.join(outer) + '!' if outer else ''
+
+            def there(rel):
+                return (rel in up) if up is not None else os.path.exists(os.path.join(self.root, rel))
+            for e in missing:
+                for x in (e, e.upper()):
+                    plain = os.path.join(d, b + x) if d else b + x
+                    if there(plain):
+                        out.append(opre + plain)
+                        break
+                    z = plain + '.zip'
+                    if there(z):
+                        inner = self.members(outer + [z])
+                        hit = [m for m in inner if os.path.basename(m) == b + x]
+                        if len(hit) == 1:
+                            out.append(opre + z + '!' + hit[0])
+                            break
         return out

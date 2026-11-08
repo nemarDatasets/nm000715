@@ -14,5 +14,22 @@
   "Wavelengths differ by study (from the SNIRF probe): Expert-Novice and Learning_Curve 690/830 nm, tES studies 760/850 nm.",
   "Demographic tables (EN-LC_Demographics.xlsx, tES_Demography_Long_tDCS_tRNS_Sham.csv) are in the source release and were not merged."
  ],
- "events_note": "trial_type 1 and 2 are the two stimulus codes stored in the source SNIRF files; their meaning is described in the associated paper. One recording (Learning_Curve S5, Retention) has no stimulus in the source."
+ "events_note": "trial_type 1 and 2 are the two stimulus codes stored in the source SNIRF files; their meaning is described in the associated paper. One recording (Learning_Curve S5, Retention) has no stimulus in the source.",
+ "name": "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)",
+ "length_unit_override": "cm",
+ "length_unit_override_regex": "bids compliant/(?:Long|Short)-Term_tES/",
+ "length_unit_evidence": "fix1108 unit test on the data (coordinator item 8, montage lane validation): the 335 SNIRF files of the Long-Term_tES and Short-Term_tES studies state LengthUnit mm, but read as mm their median source-detector distance is 2.62 mm and the largest optode span 15.9 mm (impossible); read as cm they are 26.2 mm and 159 mm, the positions fit the MNI head to 4.0 mm and agree with sposso/fnirs-datasets' positions to 6.1 mm (audit317/atlas/enrich/montage/nm000715.json). The Expert-Novice and Learning_Curve files (another probe, flat 2-D layout) give 28.3 mm and 160 mm as mm and are not changed. Values unchanged; LengthUnit written as cm for the tES files only.",
+ "known_issues": [
+  "Optode position unit of the two tES studies (Long-Term_tES and Short-Term_tES, 335 runs): their source SNIRF files state LengthUnit mm, but the probe positions are centimetres (read as mm: median source-detector distance 2.62 mm, largest optode span 15.9 mm; read as cm: 26.2 mm and 159 mm). This copy keeps the values and writes LengthUnit cm in these SNIRF files and NIRSCoordinateUnits cm in their coordsystem.json (from version 1.0.4; earlier versions said mm). The Expert-Novice and Learning_Curve files store a flat 2-D layout in mm and are unchanged"
+ ],
+ "source_channels_skip_cols": [
+  "type",
+  "units"
+ ],
+ "source_channels_skip_evidence": "fix1108: the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown' for every channel (not valid BIDS; the validator fails every run); the channel type and units therefore come from the SNIRF dataType as in the deposited versions (NIRSCWAMPLITUDE, n/a); status is taken from the source",
+ "signal_type": "raw CW light intensity (SNIRF dataType 1). channels.tsv type (NIRSCWAMPLITUDE) and units (n/a) come from the SNIRF dataType, because the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown', which BIDS does not allow; the status column is the one stated by the source channels.tsv.",
+ "subject_label_pin": {
+  "path": "sourcedata/subject_map.tsv"
+ },
+ "subject_label_pin_evidence": "Existing deposited labels are pinned from sourcedata/subject_map.tsv; an unreadable or inconsistent map stops conversion."
 }

@@ -44,7 +44,17 @@ def read_shimadzu_txt(path) -> Recording:
     ti = cols.index('Time(sec)')
     t = np.array([float(r[ti]) for r in rows])
     mi = cols.index('Mark') if 'Mark' in cols else None
+    # the header may list the probe pairs as '(s,d)(s,d)...' (channel k = k-th pair); reviews github_neurzg_fnirs_data,
+    # zenodo_8108750, osf_93p5e: use them as source/detector instead of S<k>_D<k>
+    pairs = []
+    for l in header:
+        pp = re.findall(r'\(\s*(\d+)\s*,\s*(\d+)\s*\)', l)
+        if len(pp) > len(pairs):
+            pairs = [(int(a), int(b)) for a, b in pp]
     chans, idx = [], []
+    nch = len({re.search(r'(\d+)', chrow[j]).group(1) for j, c in enumerate(cols)
+               if HB.get(c.lower()) and j < len(chrow) and re.search(r'(\d+)', chrow[j])})
+    use_pairs = bool(pairs) and len(pairs) == nch
     for j, c in enumerate(cols):
         k = HB.get(c.lower())
         if not k:
@@ -53,7 +63,8 @@ def read_shimadzu_txt(path) -> Recording:
         if not m:
             raise ValueError(f'no channel number above column {j}')
         ch = int(m.group(1))
-        chans.append(Channel(ch, ch, 0, PROCESSED, k, ''))
+        s_, d_ = pairs[ch - 1] if use_pairs and 1 <= ch <= len(pairs) else (ch, ch)
+        chans.append(Channel(s_, d_, 0, PROCESSED, k, ''))
         idx.append(j)
     x = np.full((n, len(idx)), np.nan)
     for i, r in enumerate(rows):
@@ -71,13 +82,42 @@ def read_shimadzu_txt(path) -> Recording:
             sel = np.flatnonzero(codes == c)
             stims.append(Stim(str(c), np.column_stack([t[sel], np.zeros(len(sel)), np.ones(len(sel))]),
                               duration_known=False))
+    note_task = False
+    if not stims and 'Task' in cols:
+        # no Mark events: the Task column holds the task code over each block (reviews: figshare_31839673, osf_jw3me,
+        # github_neurzg). Each run of one non-zero code is an event: onset = first sample, duration = block length
+        ti_ = cols.index('Task')
+        codes = []
+        for r in rows:
+            m = re.match(r'\s*(\d+)', r[ti_]) if ti_ < len(r) else None
+            codes.append(int(m.group(1)) if m else 0)
+        codes = np.array(codes)
+        dt = float(np.median(np.diff(t))) if len(t) > 1 else 0.0
+        starts = [i for i in range(len(codes)) if codes[i] != 0 and (i == 0 or codes[i - 1] != codes[i])]
+        by = {}
+        for s0 in starts:
+            e = s0
+            while e + 1 < len(codes) and codes[e + 1] == codes[s0]:
+                e += 1
+            by.setdefault(int(codes[s0]), []).append((t[s0], t[e] - t[s0] + dt))
+        for c, ev in sorted(by.items()):
+            a = np.array(ev)
+            stims.append(Stim(str(c), np.column_stack([a[:, 0], a[:, 1], np.ones(len(a))]), duration_known=True))
+        note_task = bool(by)
     ns = max(c.source for c in chans)
-    rec = Recording(x, t, chans, [], ns, ns, stims=stims, source_format='shimadzu_txt')
+    nd = max(c.detector for c in chans)
+    rec = Recording(x, t, chans, [], ns, nd, stims=stims, source_format='shimadzu_txt')
+    if use_pairs:
+        rec.notes.append(f'source/detector pairs from the export header pair list ({len(pairs)} pairs)')
+    if note_task:
+        rec.notes.append('events from the Shimadzu Task column (one event per block of a non-zero task code; '
+                         'duration = block length); the Mark column holds no codes')
     rec.meta['ManufacturerName'] = 'Shimadzu'
     rec.meta['_forbidden'] = forb
     dt = next((l for l in header if 'Data Type' in l), '')
-    rec.notes.append('Shimadzu text export (Hb values as exported; unit not stated in the file); source/detector '
-                     'indices are the Shimadzu channel numbers; Mark column codes -> events')
+    rec.notes.append('Shimadzu text export (Hb values as exported; unit not stated in the file); '
+                     + ('' if use_pairs else 'source/detector indices are the Shimadzu channel numbers; ')
+                     + 'Mark column codes -> events')
     if 'Hb' not in dt:
         rec.notes.append('Shimadzu Data Type line not found')
     del ti
@@ -86,9 +126,10 @@ def read_shimadzu_txt(path) -> Recording:
 
 def read_nirskit_mat(path) -> Recording:
     m, ver = _load_mat(path)
-    key = next((k for k in ('nirs_data', 'nirsdata', 'nirsData') if k in m), None)
+    # 'split_nirsdata': the struct NIRS-KIT saves for data split by condition (osf_q28za)
+    key = next((k for k in ('nirs_data', 'nirsdata', 'nirsData', 'split_nirsdata') if k in m), None)
     if key is None:
-        raise ValueError('no nirs_data/nirsdata struct')
+        raise ValueError('no nirs_data/nirsdata/split_nirsdata struct')
     s = m[key]
     parts = []
     for fld, lab in (('oxyData', 'HbO'), ('dxyData', 'HbR'), ('deoxyData', 'HbR'), ('totalData', 'HbT')):
@@ -97,6 +138,11 @@ def read_nirskit_mat(path) -> Recording:
             parts.append((lab, np.atleast_2d(np.asarray(v, dtype=float))))
     if not parts:
         raise ValueError('no oxyData/dxyData')
+    nch_f = _field(s, 'nch')
+    if nch_f is not None and np.asarray(nch_f).size == 1:
+        # orientation from the struct's channel count: arrays stored channel x time are transposed
+        nch0 = int(np.asarray(nch_f, dtype=float).ravel()[0])
+        parts = [(lab, a.T if a.shape[1] != nch0 and a.shape[0] == nch0 else a) for lab, a in parts]
     nt = parts[0][1].shape[0]
     fs = _field(s, 'fs')
     if fs is not None and np.asarray(fs).size:
@@ -109,11 +155,32 @@ def read_nirskit_mat(path) -> Recording:
     t = np.arange(nt) / fs
     chans, cols = [], []
     nch = parts[0][1].shape[1]
+    # channel labels 'Rx<d>-Tx<s>' (or 'S<s>-D<d>'), one per channel: the source/detector of each channel (review
+    # mendeley_y7c53h45jw); otherwise the channel number is used for both
+    labs = [str(x).strip() for x in _cellstr_any(_field(s, 'label'))]
+    sd = []
+    for lb in labs:
+        m1 = re.fullmatch(r'(?i)Rx\s*(\d+)\s*-\s*Tx\s*(\d+)', lb)
+        m2 = re.fullmatch(r'(?i)S\s*(\d+)\s*[-_]\s*D\s*(\d+)', lb)
+        if m1:
+            sd.append((int(m1.group(2)), int(m1.group(1))))
+        elif m2:
+            sd.append((int(m2.group(1)), int(m2.group(2))))
+        else:
+            sd = []
+            break
+    use_lab = len(sd) == nch and len(set(sd)) == nch
+    grid_note = ''
+    if not use_lab:
+        sd, grid_note = _probe_grid_pairs(_field(_field(s, 'probe2d'), 'probeSet') if _field(s, 'probe2d') is not None
+                                          else None, nch)
+        use_lab = bool(sd)
     for ch in range(nch):
+        s_, d_ = sd[ch] if use_lab else (ch + 1, ch + 1)
         for lab, a in parts:
             if a.shape != parts[0][1].shape:
                 raise ValueError('oxy/deoxy arrays differ in shape')
-            chans.append(Channel(ch + 1, ch + 1, 0, PROCESSED, lab, ''))
+            chans.append(Channel(s_, d_, 0, PROCESSED, lab, ''))
             cols.append(a[:, ch])
     x = np.column_stack(cols)
     stims = []
@@ -124,7 +191,19 @@ def read_nirskit_mat(path) -> Recording:
             sel = np.flatnonzero(vo == c)
             stims.append(Stim(str(int(c)) if float(c).is_integer() else str(c),
                               np.column_stack([t[sel], np.zeros(len(sel)), np.ones(len(sel))]), duration_known=False))
-    rec = Recording(x, t, chans, [], nch, nch, stims=stims, source_format='nirskit_mat')
+    wl = _field(s, 'wavelength')
+    wl = [float(v) for v in np.asarray(wl, dtype=float).ravel()] if wl is not None and np.asarray(wl).size else []
+    wl = wl if len(wl) >= 2 and all(600 <= v <= 1000 for v in wl) else []
+    ns_ = max(c.source for c in chans)
+    nd_ = max(c.detector for c in chans)
+    rec = Recording(x, t, chans, wl, ns_, nd_, stims=stims, source_format='nirskit_mat')
+    if use_lab and grid_note:
+        rec.notes.append(grid_note)
+    elif use_lab:
+        rec.notes.append(f'source/detector of each channel from the struct channel labels (Rx<d>-Tx<s>: {ns_} sources, '
+                         f'{nd_} detectors)')
+    if wl:
+        rec.notes.append(f'probe wavelengths {wl} nm from the struct field wavelength')
     sysname = _field(s, 'system')
     if isinstance(sysname, str) and sysname.strip():
         rec.meta['Model'] = sysname.strip()
@@ -132,14 +211,56 @@ def read_nirskit_mat(path) -> Recording:
     if pre is not None and np.asarray(pre, dtype=object).size:
         rec.notes.append('NIRS-KIT struct with a preprocessSet (the Hb values may be preprocessed: '
                          'detrend/motion correction/filter steps are listed in the source file)')
-    rec.notes.append(f'NIRS-KIT-style MATLAB struct ({ver}); fs from {fs_src}; source/detector indices are channel numbers')
+    rec.notes.append(f'NIRS-KIT-style MATLAB struct ({ver}); fs from {fs_src}' +
+                     ('' if use_lab else '; source/detector indices are channel numbers'))
     subj = _field(s, 'subject')
     rec.meta['_forbidden'] = [subj] if isinstance(subj, str) and subj.strip() else []
     return rec
 
 
-def read_homer_mat(path) -> Recording:
-    rec = read_homer_nirs(path)
+def _probe_grid_pairs(grid, nch):
+    """NIRS-KIT probe2d.probeSet grid (Hitachi layout): optodes -1xxx (sources) and -2xxx (detectors), channels 1000+k
+    placed between their two optodes (row or column neighbours). Returns ([(source, detector)] per channel k, note) or
+    ([], '') when the grid does not give exactly one source and one detector neighbour for every channel."""
+    if grid is None:
+        return [], ''
+    g = np.asarray(grid)
+    if g.ndim != 2 or not g.size or g.dtype.kind not in 'iuf':
+        return [], ''
+    g = g.astype(int)
+    srcs = sorted({-v for v in g.ravel() if -2000 < v <= -1000})
+    dets = sorted({-v for v in g.ravel() if v <= -2000})
+    out = {}
+    for (i, j), v in np.ndenumerate(g):
+        if 1000 < v < 2000:
+            nb = [g[a, b] for a, b in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1))
+                  if 0 <= a < g.shape[0] and 0 <= b < g.shape[1] and g[a, b] < 0]
+            ss = [-x for x in nb if -2000 < x <= -1000]
+            dd = [-x for x in nb if x <= -2000]
+            if len(ss) != 1 or len(dd) != 1:
+                return [], ''
+            out[v - 1000] = (srcs.index(ss[0]) + 1, dets.index(dd[0]) + 1)
+    if sorted(out) != list(range(1, nch + 1)):
+        return [], ''
+    return [out[k] for k in range(1, nch + 1)], (
+        f'source/detector of each channel from the struct probe2d.probeSet grid (optode codes -1xxx = {len(srcs)} '
+        f'sources, -2xxx = {len(dets)} detectors, numbered in code order; channel 1000+k between its two optodes)')
+
+
+def _cellstr_any(v):
+    if v is None:
+        return []
+    if isinstance(v, str):
+        return [v]
+    if isinstance(v, (list, tuple)):
+        return [x if isinstance(x, str) else ''.join(map(chr, np.asarray(x).ravel().astype(int)))
+                if isinstance(x, np.ndarray) and x.dtype.kind in 'iuf' else str(x) for x in v]
+    a = np.asarray(v, dtype=object).ravel()
+    return [x if isinstance(x, str) else str(x) for x in a]
+
+
+def read_homer_mat(path, **kw) -> Recording:
+    rec = read_homer_nirs(path, **kw)
     rec.source_format = 'homer_mat'
     return rec
 

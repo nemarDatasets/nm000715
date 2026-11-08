@@ -1,0 +1,13 @@
+{
+  "TaskName": "LongTermtESPatternCutting",
+  "SamplingFrequency": 7.8125,
+  "NIRSChannelCount": 72,
+  "NIRSSourceOptodeCount": 8,
+  "NIRSDetectorOptodeCount": 27,
+  "RecordingDuration": 933.376,
+  "RecordingType": "continuous",
+  "ACCELChannelCount": 0,
+  "GYROChannelCount": 0,
+  "MAGNChannelCount": 0,
+  "MISCChannelCount": 1
+}

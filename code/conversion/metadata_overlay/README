@@ -1,0 +1,77 @@
+# fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)
+
+Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
+
+## Original description (repository metadata, shortened)
+
+Labeled Datasets using functional near infrared spectroscopic recordings on a simulated laparoscopic training
+
+## Source
+
+- Repository: figshare (figshare_collection:6429713)
+- Dataset DOI: https://doi.org/10.6084/m9.figshare.c.6429713
+- URL: https://doi.org/10.6084/m9.figshare.c.6429713
+- Creators (repository metadata): Kamat, Anil; Eastmond, Condell; Gao, Yuanyuan; Nemani, Arun; Yanik, Erim; Cavuoto, Lora; Hackett, Matthew; Norfleet, Jack; Schwaitzberg, Steven; De, Suvranu; Intes, Xavier
+- Publication year: 2023
+- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
+- Associated paper: doi:10.1038/s41597-023-02603-3 (Assessment of Surgical Tasks Using Neuroimaging Dataset (ASTaUND)) [paper link (confirmed, repo;reverse;title)]
+
+## Contents of this copy
+
+- Recordings converted: 469 of 469 selected (snirf files in the release); subjects: 60; total duration: 141.278 h.
+- fNIRS recording files found by the census, by format: {'snirf': 469}. Only the snirf files were converted.
+- Other files in the release, not converted (file type: count, from the census inventory): {'csv': 28, 'xlsx': 4, 'm': 1}. They stay available from the source repository.
+- Tasks (BIDS task labels): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting.
+- Wavelengths (census, nm): 760; 850.
+- Signal type: raw CW light intensity (SNIRF dataType 1). channels.tsv type (NIRSCWAMPLITUDE) and units (n/a) come from the SNIRF dataType, because the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown', which BIDS does not allow; the status column is the one stated by the source channels.tsv.
+
+## Participants
+
+- participants.tsv lists the 60 converted subjects. Columns group come from the source participants.tsv or the recording file headers (60 subjects).
+- The release holds four studies (column group): Expert-Novice, Learning_Curve (FLS-trained S and control C), Long-Term_tES (Sham/tDCS/tRNS in the label), Short-Term_tES (crossover sham/tRNS, labels tESsubS*).
+- Wavelengths differ by study (from the SNIRF probe): Expert-Novice and Learning_Curve 690/830 nm, tES studies 760/850 nm.
+- Demographic tables (EN-LC_Demographics.xlsx, tES_Demography_Long_tDCS_tRNS_Sham.csv) are in the source release and were not merged.
+- Census value, population: Healthy (source: paper (gold)).
+
+## Conversion
+
+- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged, except the SNIRF-layout fixes listed below). /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
+- In 335 files metaDataTags LengthUnit is written as cm: the source states another unit for positions whose values fit only this one (see Known issues for the test); position values unchanged.
+- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
+- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
+- 469 of 469 converted files open with mne.io.read_raw_snirf (MNE-Python).
+- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
+
+## Known issues
+
+- Optode position unit of the two tES studies (Long-Term_tES and Short-Term_tES, 335 runs): their source SNIRF files state LengthUnit mm, but the probe positions are centimetres (read as mm: median source-detector distance 2.62 mm, largest optode span 15.9 mm; read as cm: 26.2 mm and 159 mm). This copy keeps the values and writes LengthUnit cm in these SNIRF files and NIRSCoordinateUnits cm in their coordsystem.json (from version 1.0.4; earlier versions said mm). The Expert-Novice and Learning_Curve files store a flat 2-D layout in mm and are unchanged.
+
+## Optode positions
+
+- Positions stored in the source files were kept as they are (dimensions seen: [2, 3]). The coordinate frame is not stated in the files, so coordsystem.json says Other.
+- Census position class: (b) 3D positions, subject/unstated frame.
+
+## Events
+
+- 6861 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
+- 315 stimulus rows repeat another row exactly (the source files carry duplicate stim groups, as Homer3 exports do); each event is listed once in events.tsv. The SNIRF files keep the source stim groups.
+- 14 placeholder stimulus entries (a condition with no trials stored as a single 0) are not events and are not listed.
+- trial_type 1 and 2 are the two stimulus codes stored in the source SNIRF files; their meaning is described in the associated paper. One recording (Learning_Curve S5, Retention) has no stimulus in the source.
+- Condition labels found by the census (in the release files; not necessarily in events.tsv): 1; 2.
+
+## Known gaps
+
+- Raw.zip is a second copy of the same recordings and was not converted; one raw file (Expert-Novice R9, FLSa, 50 Hz) has no counterpart in the authors' BIDS release and is not included.
+- Session labels keep the source phase/condition codes without the underscore (e.g. 2S = sham, 2T = tRNS in the short-term tES crossover; 12Transfer, RetentionTransfer).
+
+## Source data, code and quality checks (version 1.0.3)
+
+- sourcedata/figshare_6429713/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
+- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
+- code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
+- sourcedata/paper/10.1038_s41597-023-02603-3.pdf: open-access PDF of the paper (CC-BY).
+
+## Reproducing the corrected copy
+
+- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/subject_map.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.

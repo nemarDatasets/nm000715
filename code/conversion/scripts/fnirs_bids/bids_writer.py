@@ -88,23 +88,53 @@ def channels_rows(rec: Recording):
     return ['name', 'type', 'source', 'detector', 'wavelength_nominal', 'units', 'status'], rows
 
 
-def merge_source_channels(head, rows, src):
+def merge_source_channels(head, rows, src, skip_cols=(), extra_cols=()):
     """Take type/units/status/status_description from a source BIDS channels.tsv (head, rows) when its channel names
-    are exactly ours; the source's own statement beats our dataType-derived defaults. Returns (head, rows, n_merged)."""
+    are exactly ours; the source's own statement beats our dataType-derived defaults. Returns (head, rows, n_merged).
+    skip_cols: source columns not taken (dataset config source_channels_skip_cols, e.g. a source that types every
+    CW amplitude channel MISC: ds006377, ds006459, ds006460, ds004830)."""
     sh, sr = src
     if 'name' not in sh:
         return head, rows, 0
-    si = {r[sh.index('name')]: r for r in sr if len(r) == len(sh)}
+    sr = [r for r in sr if len(r) == len(sh)]
+    si = {r[sh.index('name')]: r for r in sr}
     if set(si) != {r[0] for r in rows}:
-        return head, rows, 0
-    extra = [c for c in ('status_description', 'short_channel', 'component') if c in sh and c not in head]
+        # names spelled differently (S1-D1_760, or S1-D1 for both wavelengths, vs our 'S1_D1 760'): match on
+        # (source, detector, wavelength) when that key is unique on both sides and covers the same channels
+        def _num(v):
+            m = re.search(r'(\d+(?:\.\d+)?)', str(v))
+            return float(m.group(1)) if m else None
+
+        def skey(r):
+            nm = r[sh.index('name')]
+            m = re.match(r'(?i)\s*S(\d+)\s*[-_ ]\s*D(\d+)(?:[-_ ]+(\d+(?:\.\d+)?))?', nm)
+            s_ = _num(r[sh.index('source')]) if 'source' in sh else (float(m.group(1)) if m else None)
+            d_ = _num(r[sh.index('detector')]) if 'detector' in sh else (float(m.group(2)) if m else None)
+            w_ = _num(r[sh.index('wavelength_nominal')]) if 'wavelength_nominal' in sh else None
+            if w_ is None and m and m.group(3):
+                w_ = float(m.group(3))
+            return (s_, d_, w_)
+        ours = {(_num(r[2]), _num(r[3]), _num(r[4])): r[0] for r in rows}
+        theirs = {}
+        for r in sr:
+            k_ = skey(r)
+            if None in k_[:2]:
+                continue          # rows without source/detector (aux/other channels of the source) are not optical
+            theirs.setdefault(k_, []).append(r)
+        # the source may list more channels than its SNIRF file holds (zenodo_22911601: 32 rows, 26 SNIRF channels):
+        # every SNIRF channel must have exactly one source row; extra source rows are ignored
+        if len(ours) != len(rows) or any(len(theirs.get(k, [])) != 1 for k in ours):
+            return head, rows, 0
+        si = {ours[k]: theirs[k][0] for k in ours}
+    # extra_cols (dataset config source_channels_extra_cols): further source columns carried as is (e.g. low_cutoff)
+    extra = [c for c in ('status_description', 'short_channel', 'component') + tuple(extra_cols) if c in sh and c not in head]
     head = head + extra
     out = []
     for r in rows:
         s_ = si[r[0]]
         r = list(r)
         for col in ('type', 'units', 'status'):
-            if col in sh and s_[sh.index(col)].strip():
+            if col in sh and col not in skip_cols and s_[sh.index(col)].strip():
                 r[head.index(col)] = s_[sh.index(col)].strip()
         for col in extra:
             r.append(s_[sh.index(col)].strip() or 'n/a')

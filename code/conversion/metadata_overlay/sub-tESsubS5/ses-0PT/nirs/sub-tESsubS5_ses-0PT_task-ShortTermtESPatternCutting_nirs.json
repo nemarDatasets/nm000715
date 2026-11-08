@@ -1,0 +1,13 @@
+{
+  "TaskName": "ShortTermtESPatternCutting",
+  "SamplingFrequency": 7.8125,
+  "NIRSChannelCount": 72,
+  "NIRSSourceOptodeCount": 8,
+  "NIRSDetectorOptodeCount": 27,
+  "RecordingDuration": 1465.73,
+  "RecordingType": "continuous",
+  "ACCELChannelCount": 0,
+  "GYROChannelCount": 0,
+  "MAGNChannelCount": 0,
+  "MISCChannelCount": 1
+}

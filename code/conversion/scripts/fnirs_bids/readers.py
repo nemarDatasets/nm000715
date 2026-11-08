@@ -32,6 +32,11 @@ def _load_mat(path):
             if hasattr(o, 'keys'):
                 return {k: get(o[k]) for k in o.keys() if not k.startswith('#')}
             v = o[()]
+            if o.attrs.get('MATLAB_class') in (b'char', 'char') and isinstance(v, np.ndarray) and v.dtype.kind in 'iu':
+                # MATLAB char array stored as uint16 codes (v7.3): 'mm' is [[109],[109]], not the number 109109
+                if o.attrs.get('MATLAB_empty'):
+                    return ''
+                return ''.join(map(chr, np.atleast_2d(v).T.ravel().astype(int)))
             if isinstance(v, np.ndarray) and v.dtype.kind in 'iuf':
                 return v.T  # MATLAB column-major
             if isinstance(v, np.ndarray) and v.dtype == object:
@@ -67,7 +72,19 @@ def _cellstr(v):
     return [str(v)]
 
 
-def read_homer_nirs(path, stim_from_aux: bool = False) -> Recording:
+def _aux_onsets(col, thr):
+    """Rising edges of one aux row: binary 0/1 rows when thr is None, else samples where the row crosses thr upwards
+    (analog trigger pulses, e.g. 0.04/2.9 V)."""
+    if thr is None:
+        if not set(np.unique(col).tolist()) <= {0.0, 1.0}:
+            return None
+        b = col
+    else:
+        b = (np.nan_to_num(col) > float(thr)).astype(float)
+    return np.flatnonzero(np.diff(np.concatenate([[0.0], b])) > 0)
+
+
+def read_homer_nirs(path, stim_from_aux: bool = False, aux_columns=None, aux_threshold=None) -> Recording:
     m, ver = _load_mat(path)
     d = np.asarray(m['d'], dtype=np.float64)
     t = np.asarray(m['t'], dtype=np.float64).ravel()
@@ -125,18 +142,22 @@ def read_homer_nirs(path, stim_from_aux: bool = False) -> Recording:
             aux = aux[:, None]
         if aux.shape[0] != len(t) and aux.shape[1] == len(t):
             aux = aux.T
-        for k in range(aux.shape[1]):
-            col = aux[:, k]
-            if not set(np.unique(col).tolist()) <= {0.0, 1.0}:
-                continue
-            on = np.flatnonzero(np.diff(np.concatenate([[0.0], col])) > 0)
-            if len(on):
+        cols_ = [int(c) - 1 for c in aux_columns] if aux_columns else range(aux.shape[1])
+        for k in cols_:
+            if k >= aux.shape[1]:
+                raise ValueError(f'aux column {k + 1} configured, the file has {aux.shape[1]}')
+            on = _aux_onsets(aux[:, k], aux_threshold)
+            if on is not None and len(on):
                 stims.append(Stim(f'aux{k + 1}', np.column_stack([t[on], np.zeros(len(on)), np.ones(len(on))]),
                                   duration_known=False))
     rec = Recording(d, t, chans, lam, ns, nd, sp, dp, dim, unit.strip(), stims=stims, source_format='homer_nirs')
     if stim_from_aux and stims and stims[0].name.startswith('aux'):
-        rec.notes.append('events from rising edges of binary .nirs aux marker rows (s is empty in the source); '
-                         'trial_type aux<k> = aux row k')
+        if aux_threshold is None:
+            rec.notes.append('events from rising edges of binary .nirs aux marker rows (s is empty in the source); '
+                             'trial_type aux<k> = aux row k')
+        else:
+            rec.notes.append(f'events from rising edges of analog aux trigger rows (s is empty in the source): onset = '
+                             f'first sample above {aux_threshold} (source aux units); trial_type aux<k> = aux row k')
     rec.notes.append(f'Homer .nirs MATLAB {ver}')
     if m.get('aux') is not None and np.asarray(m.get('aux')).size:
         rec.notes.append('aux channels in the source (.nirs aux) are not converted')
@@ -150,9 +171,12 @@ def _hdr(path):
     txt = open(path, encoding='latin-1').read()
     # multi-line values between '#' markers (S-D-Mask, Events, Gains) -> keep as raw blocks
     blocks = {}
-    for mm in re.finditer(r'^([A-Za-z0-9_\- ]+)="?#\s*\n(.*?)\n\s*#"?', txt, re.S | re.M):
-        blocks[mm.group(1).strip()] = mm.group(2)
-    flat = re.sub(r'="?#\s*\n.*?\n\s*#"?', '=BLOCK', txt, flags=re.S)
+    # the closing '#' must start its own line; an empty block (Events="#\n#") stays empty (the old pattern let \s*
+    # swallow the newline and ran into the next block: invented events, lost S-D-Mask; review osf_fth7a)
+    blk = re.compile(r'^([A-Za-z0-9_\- ]+)="?#[ \t]*\r?\n(.*?)^[ \t]*#"?[ \t]*\r?$', re.S | re.M)
+    for mm in blk.finditer(txt):
+        blocks[mm.group(1).strip()] = mm.group(2).rstrip('\r\n')
+    flat = blk.sub(lambda m: m.group(1) + '=BLOCK', txt)
     kv = {}
     try:
         cp = configparser.ConfigParser(strict=False, interpolation=None)
@@ -184,14 +208,35 @@ def _rows(block):
     return out
 
 
-def read_nirx(hdr_path) -> Recording:
+def _pair_markers(ev, fs):
+    """NIRx hdr marker rows [time, code, sample] that come as consecutive same-code start/end pairs -> one event per
+    pair: (onset s, duration s, code). Raises ValueError when the table is not made of such pairs."""
+    ev = sorted([r for r in ev if len(r) >= 3], key=lambda r: r[2])
+    if not ev or len(ev) % 2:
+        raise ValueError(f'nirx_marker_pairs: {len(ev)} marker rows, not start/end pairs')
+    out = []
+    for a, b in zip(ev[0::2], ev[1::2]):
+        if int(a[1]) != int(b[1]):
+            raise ValueError('nirx_marker_pairs: consecutive markers with different codes')
+        out.append((a[2] / fs, (b[2] - a[2]) / fs, int(a[1])))
+    return out
+
+
+def read_nirx(hdr_path, marker_pairs: bool = False) -> Recording:
     kv, blocks = _hdr(hdr_path)
     base = hdr_path[:-4]
     if 'SamplingRate' not in kv:
         raise ValueError('Truncated NIRx header: no SamplingRate entry (source file incomplete)')
     fs = float(kv['SamplingRate'])
-    ns, nd = int(kv['Sources']), int(kv['Detectors'])
+    # nirsLab-rewritten headers write counts as floats ('Sources=16.000000', github_gmgiorjiani)
+    ns, nd = int(float(kv['Sources'])), int(float(kv['Detectors']))
     wl = [float(x) for x in re.split(r'[\s,]+', kv['Wavelengths'].strip()) if x]
+    n_wl_count = 0
+    if len(wl) == 1 and wl[0].is_integer() and 1 <= wl[0] <= 8:
+        # old NIRStar/nirsLab headers: 'Wavelengths=2' is the NUMBER of wavelengths, not a list of nm (reviews
+        # zenodo_1419151, github_gmgiorjiani): read .wl1..wl<n>; nm come only from the dataset config with evidence
+        n_wl_count = int(wl[0])
+        wl = []
     key = kv.get('S-D-Key', '')
     pairs = [tuple(int(v) for v in p.split(':')[0].split('-')) for p in key.strip(',').split(',') if p.strip()]
     mask = np.array(_rows(blocks.get('S-D-Mask')), dtype=int) if blocks.get('S-D-Mask') else None
@@ -202,9 +247,21 @@ def read_nirx(hdr_path) -> Recording:
     cols = []
     chans = []
     data = []
-    for w in range(1, len(wl) + 1):
+    for w in range(1, (n_wl_count or len(wl)) + 1):
         fn = f'{base}.wl{w}'
-        a = np.loadtxt(fn, ndmin=2)
+        try:
+            a = np.loadtxt(fn, ndmin=2)
+        except ValueError:
+            # NIRx exports may end with a single-value end-of-recording line (e.g. '-1.000000e+00'); keep the rows
+            # that have the full column count, and only when the odd rows are at the end (review zenodo_4501987)
+            rows_ = [l.split() for l in open(fn, encoding='latin-1') if l.strip()]
+            ncol = max(set(len(r) for r in rows_), key=[len(r) for r in rows_].count)
+            bad = [i for i, r in enumerate(rows_) if len(r) != ncol]
+            if not bad or min(bad) < len(rows_) - len(bad):
+                raise
+            a = np.array([[float(x) for x in r] for r in rows_[:min(bad)]], ndmin=2)
+            if w == 1:
+                notes_trail = f'{len(bad)} trailing line(s) with another column count (end marker) dropped from .wl files'
         if a.shape[1] != len(pairs) and a.shape[1] == ns * nd:
             # export with every source-detector combination (source-major), the S-D-Key lists only a subset
             full = [(si, di) for si in range(1, ns + 1) for di in range(1, nd + 1)]
@@ -212,6 +269,33 @@ def read_nirx(hdr_path) -> Recording:
                 pairs = full
                 sel = [i for i, (s_, d_) in enumerate(pairs)
                        if mask is None or (s_ - 1 < mask.shape[0] and d_ - 1 < mask.shape[1] and mask[s_ - 1, d_ - 1] == 1)]
+        if a.shape[1] != len(pairs) and a.shape[1] != ns * nd and a.shape[1] % ns == 0 and w == 1:
+            # header Detectors smaller than the detector grid of the data (review mendeley_d68zj7z7nf: 16 x 23 columns,
+            # Detectors=16): every source x detector combination, source-major, over the detectors the data imply.
+            # Accepted when the S-D-Mask channels carry clearly more light than the other columns, or when the
+            # header's own GainSettings matrix (one row per source, one column per detector, written by NIRStar) has
+            # exactly ns x nd_eff entries and the mask channels are still brighter (review mendeley_d68zj7z7nf
+            # TRE008 V2: Gains 16 x 27, Detectors=16; the two other 432-column exports state Detectors=27).
+            nd_eff = a.shape[1] // ns
+            g_rows = _rows(blocks.get('Gains'))
+            gains_grid = bool(g_rows) and len(g_rows) == ns and all(len(r) == nd_eff for r in g_rows)
+            full = [(si, di) for si in range(1, ns + 1) for di in range(1, nd_eff + 1)]
+            sel_ = [i for i, (s_, d_) in enumerate(full)
+                    if mask is not None and s_ - 1 < mask.shape[0] and d_ - 1 < mask.shape[1] and mask[s_ - 1, d_ - 1] == 1]
+            uns = [i for i in range(len(full)) if i not in set(sel_)]
+            m_in = float(np.nanmean(np.abs(a[:, sel_]))) if sel_ else 0.0
+            m_out = float(np.nanmean(np.abs(a[:, uns]))) if uns else 0.0
+            if not sel_ or not (m_in > 3 * m_out or (gains_grid and m_in > 1.5 * m_out)):
+                raise ValueError(f'{os.path.basename(fn)} has {a.shape[1]} columns, S-D-Key has {len(pairs)}; '
+                                 f'detector grid {nd_eff} not confirmed by the S-D-Mask (mean {m_in:.3g} vs {m_out:.3g})'
+                                 f'{"" if gains_grid else " nor by the header Gains matrix"}')
+            pairs, sel = full, sel_
+            notes_grid = (f'header Detectors={nd} inconsistent with the data columns ({a.shape[1]} = {ns} sources x '
+                          f'{nd_eff} detectors); columns read source-major over {nd_eff} detectors'
+                          + (f', the detector grid stated by the header GainSettings matrix ({ns} x {nd_eff})'
+                             if gains_grid else '')
+                          + f', S-D-Mask channels (mean |x| {m_in:.3g} vs {m_out:.3g} elsewhere)')
+            nd = nd_eff
         if a.shape[1] != len(pairs):
             raise ValueError(f'{os.path.basename(fn)} has {a.shape[1]} columns, S-D-Key has {len(pairs)}')
         data.append(a)
@@ -220,7 +304,7 @@ def read_nirx(hdr_path) -> Recording:
         raise ValueError('wavelength files differ in length')
     for i in sel:                       # MNE order: pair-major, wavelength-minor
         s, d = pairs[i]
-        for w in range(len(wl)):
+        for w in range(n_wl_count or len(wl)):
             chans.append(Channel(s, d, w + 1, CW_AMPLITUDE))
             cols.append(data[w][:, i])
     x = np.column_stack(cols) if cols else np.zeros((n, 0))
@@ -234,7 +318,15 @@ def read_nirx(hdr_path) -> Recording:
             code = int(sum(int(b) << k for k, b in enumerate(r[1:9])))
             ev.append([r[0] / fs, code, r[0]])
     codes = {}
-    for r in ev:
+    if marker_pairs and src == 'hdr' and ev:
+        # dataset config: each block is a start and an end marker of the same code -> one event with its duration
+        for on_, du_, c_ in _pair_markers(ev, fs):
+            codes.setdefault(c_, []).append((on_, du_))
+        for c in sorted(codes):
+            a_ = np.array(codes[c])
+            stims.append(Stim(str(c), np.column_stack([a_[:, 0], a_[:, 1], np.ones(len(a_))]), duration_known=True))
+        codes = {}
+    for r in ev if not stims else []:
         if len(r) >= 3:
             onset = r[2] / fs if src == 'hdr' else r[0]
             codes.setdefault(int(r[1]), []).append(onset)
@@ -247,6 +339,14 @@ def read_nirx(hdr_path) -> Recording:
     if dev:
         rec.meta['Model'] = dev
     rec.notes.append(f'NIRx export: events from {src}; positions (probeInfo.mat) not converted')
+    if n_wl_count:
+        rec.notes.append(f'NIRx header Wavelengths={n_wl_count} states the number of wavelengths, not their values')
+    if 'notes_trail' in locals():
+        rec.notes.append(notes_trail)
+    if 'notes_grid' in locals():
+        rec.notes.append(notes_grid)
+    if marker_pairs and src == 'hdr' and stims:
+        rec.notes.append('NIRx hdr markers are start/end pairs of one code: one event per pair, duration = end - start')
     if any(k.startswith('ShortBundles') and kv[k].strip() not in ('0', '') for k in kv):
         rec.notes.append('short-separation bundles declared in the header')
     return rec

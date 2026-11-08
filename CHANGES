@@ -1,3 +1,6 @@
+1.0.6
+  - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
+
 1.0.5
   - Item12a regression repair (Bruno 2026-11-08): restore the 12 Short-Term tES subject labels sub-tESsubS1 through sub-tESsubS12. Version 1.0.4 had inadvertently relabelled them sub-p001 through sub-p012 during re-conversion; 61 recording paths, participants.tsv and SNIRF SubjectID now use the original deposited labels again. LengthUnit stays cm; every signal, time sample and other HDF5 dataset/attribute is unchanged. The 408 other recordings are byte-identical to 1.0.4.
   - The converter config pins labels from this deposit's own sourcedata/subject_map.tsv (all 60 labels); an unreadable or inconsistent map stops re-conversion. Unit test includes end-to-end re-conversion preserving every deposited subject/session label. Every later push has a subject/session-label gate against current origin/main; only the explicitly requested 12-label restoration is allowed here.

@@ -1,0 +1,13 @@
+{
+  "TaskName": "ExpNovPatternCutting",
+  "SamplingFrequency": 25.0,
+  "NIRSChannelCount": 66,
+  "NIRSSourceOptodeCount": 8,
+  "NIRSDetectorOptodeCount": 24,
+  "RecordingDuration": 1272.0,
+  "RecordingType": "continuous",
+  "ACCELChannelCount": 0,
+  "GYROChannelCount": 0,
+  "MAGNChannelCount": 0,
+  "MISCChannelCount": 1
+}
