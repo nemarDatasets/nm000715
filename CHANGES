@@ -1,3 +1,10 @@
+1.0.7
+  - Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 4da76ba0503e; MATCH.md: fact by fact, deposit value, data descriptor value, verdict, quote, source/page) and the README section "Paper and verification".
+  - sourcedata/paper/ added: 10.1038_s41597-023-02603-3.txt (CC-BY).
+  - dataset_description.json: EthicsApprovals added (only fields that were missing).
+  - *_nirs.json: NIRSPlacementScheme added to 469 sidecar files (descriptive fields stated by the data descriptor); no value from the data changed.
+  - README Known issues: 3 disagreement(s) between the data descriptor and the data recorded; the data were kept.
+
 1.0.6
   - Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own sourcedata/subject_map.tsv; no recording or curated metadata changed by this amendment.
 
