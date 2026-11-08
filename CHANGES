@@ -1,3 +1,5 @@
+1.0.4
+  - Optode position unit corrected for the two tES studies (fix1108 lane, Bruno 8 Nov 2026; montage lane check): the 335 SNIRF files of Long-Term_tES and Short-Term_tES state LengthUnit mm but their probe positions are centimetres. Test numbers: read as mm the median source-detector distance is 2.62 mm and the largest optode span 15.9 mm; read as cm 26.2 mm and 159 mm, and the positions fit the MNI head to 4.0 mm and agree with sposso/fnirs-datasets' positions to 6.1 mm. SNIRF metaDataTags LengthUnit is now cm and coordsystem.json NIRSCoordinateUnits cm for those runs; position values unchanged. The Expert-Novice and Learning_Curve files (flat 2-D layout, 28.3 mm / 160 mm in mm) are unchanged.
 1.0.3
   - sourcedata/figshare_6429713/ unchanged (4 files).
   - code/, code/qc/ refreshed; code/processing/ (config.py + fnirs_pipeline.py, one-command fNIRS processing) added or refreshed.

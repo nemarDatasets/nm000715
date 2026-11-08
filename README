@@ -23,8 +23,7 @@ Labeled Datasets using functional near infrared spectroscopic recordings on a si
 - Other files in the release, not converted (file type: count, from the census inventory): {'csv': 28, 'xlsx': 4, 'm': 1}. They stay available from the source repository.
 - Tasks (BIDS task labels): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting.
 - Wavelengths (census, nm): 760; 850.
-- Signal type (census): BIDS channels.tsv units: unknown; raw CW intensity (SNIRF dataType 1).
-- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWAMPLITUDE': 32724}. channels.tsv units are n/a unless the SNIRF file states a dataUnit.
+- Signal type: raw CW light intensity (SNIRF dataType 1). channels.tsv type (NIRSCWAMPLITUDE) and units (n/a) come from the SNIRF dataType, because the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown', which BIDS does not allow; the status column is the one stated by the source channels.tsv.
 
 ## Participants
 
@@ -36,11 +35,16 @@ Labeled Datasets using functional near infrared spectroscopic recordings on a si
 
 ## Conversion
 
-- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged). Only /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
+- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged, except the SNIRF-layout fixes listed below). /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
+- In 335 files metaDataTags LengthUnit is written as cm: the source states another unit for positions whose values fit only this one (see Known issues for the test); position values unchanged.
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - 469 of 469 converted files open with mne.io.read_raw_snirf (MNE-Python).
 - Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
+
+## Known issues
+
+- Optode position unit of the two tES studies (Long-Term_tES and Short-Term_tES, 335 runs): their source SNIRF files state LengthUnit mm, but the probe positions are centimetres (read as mm: median source-detector distance 2.62 mm, largest optode span 15.9 mm; read as cm: 26.2 mm and 159 mm). This copy keeps the values and writes LengthUnit cm in these SNIRF files and NIRSCoordinateUnits cm in their coordsystem.json (from version 1.0.4; earlier versions said mm). The Expert-Novice and Learning_Curve files store a flat 2-D layout in mm and are unchanged.
 
 ## Optode positions
 
@@ -53,7 +57,7 @@ Labeled Datasets using functional near infrared spectroscopic recordings on a si
 - 315 stimulus rows repeat another row exactly (the source files carry duplicate stim groups, as Homer3 exports do); each event is listed once in events.tsv. The SNIRF files keep the source stim groups.
 - 14 placeholder stimulus entries (a condition with no trials stored as a single 0) are not events and are not listed.
 - trial_type 1 and 2 are the two stimulus codes stored in the source SNIRF files; their meaning is described in the associated paper. One recording (Learning_Curve S5, Retention) has no stimulus in the source.
-- Condition labels found by the census: 1; 2.
+- Condition labels found by the census (in the release files; not necessarily in events.tsv): 1; 2.
 
 ## Known gaps
 
