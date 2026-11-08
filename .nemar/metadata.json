@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)",
-  "description": "Functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic surgical training (pattern cutting) in expert and novice participants. The release covers four studies: expert-novice comparison, a learning curve study, and short- and long-term transcranial electrical stimulation (tES) experiments. The data are provided in BIDS-NIRS format as continuous-wave SNIRF recordings from 60 subjects, with stimulus events.",
-  "methods_description": "Continuous-wave fNIRS (raw intensity, SNIRF) was recorded during pattern cutting tasks. Wavelengths were 690/830 nm for the Expert-Novice and Learning Curve studies and 760/850 nm for the tES studies. Recordings were converted to BIDS-NIRS without filtering or resampling, and events were taken from the stimulus groups in the SNIRF files.",
+  "description": "This dataset contains continuous-wave functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic surgical training tasks, such as pattern cutting. It covers four studies: expert versus novice comparison, a learning curve study, and short-term and long-term transcranial electrical stimulation (tES) studies. The data are 469 SNIRF recordings from 60 healthy participants, converted to BIDS-NIRS from the public ASTaUND release.",
+  "methods_description": "Raw continuous-wave fNIRS light intensity was recorded and stored as SNIRF. The tES studies used wavelengths of 760 and 850 nm, and the Expert-Novice and Learning Curve studies used 690 and 830 nm. Participants performed pattern cutting tasks, and stimulus events were stored in the SNIRF files. The recordings were converted to BIDS-NIRS without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -38,9 +38,7 @@
       "term": "surgical training"
     },
     {
-      "term": "Laparoscopy",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D010535"
+      "term": "laparoscopic simulation"
     },
     {
       "term": "expertise"
@@ -80,7 +78,7 @@
     "nirs"
   ],
   "sizes": [
-    "9.79 GB (475 files)"
+    "11.69 GB (810 files)"
   ],
   "formats": [
     ".json",
@@ -95,5 +93,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "5c5e705f48fca531e06b8d7bed331cf39b618f57a3576b2a1926266e8c49c616"
+  "source_hash": "632a95213e0177add42d4b20c87fc4546359c5d5aa4d9eb82b154511a9f51305"
 }
