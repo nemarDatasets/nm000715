@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)",
-  "description": "This dataset contains continuous-wave functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic surgical training tasks, such as pattern cutting. It covers four studies: expert versus novice comparison, a learning curve study, and short-term and long-term transcranial electrical stimulation (tES) studies. The data are 469 SNIRF recordings from 60 healthy participants, converted to BIDS-NIRS from the public ASTaUND release.",
-  "methods_description": "Raw continuous-wave fNIRS light intensity was recorded and stored as SNIRF. The tES studies used wavelengths of 760 and 850 nm, and the Expert-Novice and Learning Curve studies used 690 and 830 nm. Participants performed pattern cutting tasks, and stimulus events were stored in the SNIRF files. The recordings were converted to BIDS-NIRS without filtering, resampling or rescaling.",
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic surgical training tasks, such as pattern cutting, in expert and novice participants. It covers four studies: expert versus novice comparison, a learning curve study, and short-term and long-term transcranial electrical stimulation (tES) studies. It comprises 469 SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the public ASTaUND release.",
+  "methods_description": "Continuous-wave fNIRS was recorded as raw light intensity at 690/830 nm (Expert-Novice, Learning Curve) or 760/850 nm (tES studies) during pattern cutting tasks. Original SNIRF files were copied into BIDS-NIRS with events derived from stimulus groups. No filtering, resampling or rescaling was applied.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,18 +30,13 @@
       "term": "fNIRS"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
-    },
-    {
       "term": "surgical training"
     },
     {
       "term": "laparoscopic simulation"
     },
     {
-      "term": "expertise"
+      "term": "expert-novice"
     },
     {
       "term": "transcranial electrical stimulation"
@@ -78,7 +73,7 @@
     "nirs"
   ],
   "sizes": [
-    "11.69 GB (810 files)"
+    "12.01 GB (871 files)"
   ],
   "formats": [
     ".json",
@@ -93,5 +88,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "632a95213e0177add42d4b20c87fc4546359c5d5aa4d9eb82b154511a9f51305"
+  "source_hash": "9d37c979b06caffa675c3547e191f1ebcc513d9bbd2a9fb179bec01df05d660a"
 }
