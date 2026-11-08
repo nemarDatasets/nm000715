@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)",
-  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic surgical training tasks, such as pattern cutting, in expert and novice participants. It covers four studies: expert versus novice comparison, a learning curve study, and short-term and long-term transcranial electrical stimulation (tES) studies. It comprises 469 SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the public ASTaUND release.",
-  "methods_description": "Continuous-wave fNIRS was recorded as raw light intensity at 690/830 nm (Expert-Novice, Learning Curve) or 760/850 nm (tES studies) during pattern cutting tasks. Original SNIRF files were copied into BIDS-NIRS with events derived from stimulus groups. No filtering, resampling or rescaling was applied.",
+  "description": "Functional near-infrared spectroscopy (fNIRS) recordings from 60 participants performing simulated laparoscopic surgical training tasks (pattern cutting), comparing experts and novices. The release covers four studies: Expert-Novice, Learning Curve, and long-term and short-term transcranial electrical stimulation (tES) experiments. Raw continuous-wave intensity data are provided in SNIRF format, organized as BIDS-NIRS with 469 recordings.",
+  "methods_description": "Continuous-wave fNIRS was recorded during simulated laparoscopic pattern cutting tasks. The Expert-Novice and Learning Curve studies used 690/830 nm wavelengths. The tES studies used 760/850 nm and included sham, tDCS and tRNS conditions. Sampling rates varied by study (7.8125, 20, 25 and 50 Hz). Source SNIRF files were converted to BIDS-NIRS without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,10 +30,15 @@
       "term": "fNIRS"
     },
     {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
       "term": "surgical training"
     },
     {
-      "term": "laparoscopic simulation"
+      "term": "laparoscopy"
     },
     {
       "term": "expert-novice"
@@ -88,5 +93,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "9d37c979b06caffa675c3547e191f1ebcc513d9bbd2a9fb179bec01df05d660a"
+  "source_hash": "2922ac31b42c643131866ff7e7f6ef891c539e6897b645533fcf62bc65b60db3"
 }
