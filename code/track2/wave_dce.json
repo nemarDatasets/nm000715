@@ -1,0 +1,71 @@
+{
+ "base": "5dcc499438631c0d2261bc0f9cd61ef4fa646cee",
+ "code_version": "98717598feb75b98ef068f429cfc7b87bd52681b manifest_sha256=d8a1dd883f45b2f056c84eecfab0f274bf1e616b547d64e726fb4faaeee8630e",
+ "inputs": {
+  "C": {
+   "base": "5dcc499438631c0d2261bc0f9cd61ef4fa646cee",
+   "json_sha256": "f89598aaad2506ba0831a8b6fd64693fc7fa6d5810fc881630e81ff7016f8715",
+   "path": "/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/audit317/wave_c_1111/levels/nm000715.json",
+   "ready_sha256": "0425c3c8e8cacc09e827ae509e58013ab271066010021ce4d3b18fb098e8b489"
+  }
+ },
+ "payloads_added": [
+  "C"
+ ],
+ "payloads_skipped": {
+  "D": "montage QA fail: montage QA failed this tree: written tier(s) ['T5'] in tiers_fail (entry code geomd0_v4, utc 2026-11-11T19:02:00Z, status final under the revised rule: every READY tree of this code )"
+ },
+ "results": {
+  "C": {
+   "codes_added": 8,
+   "column": "trial_type",
+   "evidence": [
+    {
+     "code": "1",
+     "quote": "Stimulus timestamps marked as condition 1 *(Vertical blue lines in Homer3)* correspond to the beginning of each surgical pattern cutting trial",
+     "source": "sourcedata/figshare_6429713/22096859/README.md"
+    },
+    {
+     "code": "2",
+     "quote": "those marked as condition 2 *(Vertical red lines in Homer3)* correspond to the end of each trial",
+     "source": "sourcedata/figshare_6429713/22096859/README.md"
+    }
+   ],
+   "existing_differs": 0,
+   "files_changed": [
+    "task-ExpNovPatternCutting_events.json",
+    "task-LearningCurvePatternCutting_events.json",
+    "task-LongTermtESPatternCutting_events.json",
+    "task-ShortTermtESPatternCutting_events.json"
+   ],
+   "n_levels": 2,
+   "payload_base": "5dcc499438631c0d2261bc0f9cd61ef4fa646cee",
+   "per_file": [
+    {
+     "codes_added": 2,
+     "file": "task-ExpNovPatternCutting_events.json",
+     "how": "Levels added"
+    },
+    {
+     "codes_added": 2,
+     "file": "task-LearningCurvePatternCutting_events.json",
+     "how": "Levels added"
+    },
+    {
+     "codes_added": 2,
+     "file": "task-LongTermtESPatternCutting_events.json",
+     "how": "Levels added"
+    },
+    {
+     "codes_added": 2,
+     "file": "task-ShortTermtESPatternCutting_events.json",
+     "how": "Levels added"
+    }
+   ],
+   "status": "added",
+   "unmapped": []
+  }
+ },
+ "rule": "additions only: new text files under derivatives/fnirs-montage/; Levels added to existing events.json files where the column had no Levels or a code was missing; participants.tsv columns added or n/a cells filled, descriptions added to participants.json; no existing key, value or cell changed; every payload checked for base drift against the live main this commit is built on",
+ "written_by": "fnirs_bids.track2_dce build-dce (private NEMAR enrichment, Track 2 wave DCE)"
+}

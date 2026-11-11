@@ -1,3 +1,8 @@
+1.0.8
+  - Track 2 wave DCE enrichment (Bruno 2026-11-11), additions only: nothing already in the deposit was changed.
+  - 4 events.json file(s): Levels of the "trial_type" column added (8 code(s)); existing Levels kept.
+  - Provenance (inputs, sha256s, code version): code/track2/wave_dce.json.
+
 1.0.7
   - Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 4da76ba0503e; MATCH.md: fact by fact, deposit value, data descriptor value, verdict, quote, source/page) and the README section "Paper and verification".
   - sourcedata/paper/ added: 10.1038_s41597-023-02603-3.txt (CC-BY).
