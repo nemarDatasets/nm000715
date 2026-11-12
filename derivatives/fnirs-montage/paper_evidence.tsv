@@ -1,0 +1,42 @@
+evidence_id	doi	where	kind	quote	figure_reading	deposit_file	deposit_line	used_for
+E1	10.1126/sciadv.aat3807	Nemani et al. 2018 Sci. Adv., Supplementary Materials (aat3807_SM.pdf via Europe PMC), Table S2, p.4	table	Table S2. Theoretical Montreal Neurological Institute coordinates for each source detector channel.		n/a	n/a	context
+E2	10.1126/sciadv.aat3807	Nemani et al. 2018 Sci. Adv., Fig. 1B caption (PMC6170034)	figure	The PFC has three sources (1 to 3), three short separation detectors (S1 to S3), and four long separation detectors (1 to 4). The M1 has 4 sources (4 to 7), 4 short separation detectors (S4 to S7), and 10 long detectors (5 to 14).	Caption read from the Europe PMC full text; continues: 'The SMA has one source (8), one short separation detector (S8), and three long separation detectors (9, 15, and 16).' The figure image itself was not inspected.	n/a	n/a	region
+E3	10.1038/s41597-023-02603-3	Data descriptor, Methods, fNIRS acquisition (p.2)	text	To obtain structural guidance and to maintain consistency across subjects with different head sizes while wearing the cap, fNIRS channels were localized with respect to the international 10-5 landmark system.		sourcedata/paper/10.1038_s41597-023-02603-3.txt	26	context
+E4	10.1038/s41597-023-02603-3	Data descriptor, Methods, tES studies (p.2)	text	The montage used in these experiments was identical to that of the previous montage, with the exception of three additional detectors, which were added to increase sensitivity to the left M1, right M1, and SMA area (as shown in Fig. 1).		sourcedata/paper/10.1038_s41597-023-02603-3.txt	28	context
+E5	10.6084/m9.figshare.c.6429713	release README.md (figshare 22096859), Data Usage Notes - release documentation, not the paper	text	Stimulus timestamps marked as condition 1 *(Vertical blue lines in Homer3)* correspond to the beginning of each surgical pattern cutting trial, while those marked as condition 2 *(Vertical red lines in Homer3)* correspond to the end of each trial.		n/a	n/a	context
+E6	10.1038/s41597-023-02603-3	Data descriptor, Methods (p.2)	text	The system employed eight long illumination fibers and eight corresponding short-separation detectors coupled to 16 detectors.		sourcedata/paper/10.1038_s41597-023-02603-3.txt	26	context
+E7	10.1038/s41597-023-02603-3	Data descriptor, Fig. 1 caption (p.3)	text	*Due to hardware issues, data from one short separation channel was not collected in the learning curve data.		sourcedata/paper/10.1038_s41597-023-02603-3.txt	48	context
+E8	10.1038/s41597-023-02603-3	Data descriptor, Fig. 1 (p.3)	figure	Summary of metadata for each dataset with sensitivity analysis plots of the fNIRS montage used in the Expert/Novice and Learning Curve datasets (top) and transcranial Electrical Stimulation datasets (bottom)	AtlasViewer 3D heads with sensitivity maps; optodes drawn as red (source) dots and blue detector numbers; no 10-5 labels are drawn, so no anchor can be read. Tables beside the heads: # of Channels (LS+SS) 25+8 (Expert/Novice), 25+7* (Learning Curve), 28+8 (both tES); coverage PFC, M1, SMA.	sourcedata/paper/10.1038_s41597-023-02603-3.txt	48	context
+T1	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 1 – 1'	table	Channel 1 – 1 -24, 57, 6		n/a	n/a	channel coordinate
+T2	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 1 – 2'	table	Channel 1 – 2 -17, 61, 4		n/a	n/a	channel coordinate
+T3	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 1 – S1'	table	Channel 1 – S1 -18, 61, 2		n/a	n/a	channel coordinate
+T4	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 2 – 2'	table	Channel 2 – 2 -9, 73, 8		n/a	n/a	channel coordinate
+T5	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 2 – 3'	table	Channel 2 – 3 10, 75, 8		n/a	n/a	channel coordinate
+T6	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 2 – S2'	table	Channel 2 – S2 0, 55, 2		n/a	n/a	channel coordinate
+T7	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 3 – 3'	table	Channel 3 – 3 17, 54, 4		n/a	n/a	channel coordinate
+T8	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 3 – 4'	table	Channel 3 – 4 34, 65, 8		n/a	n/a	channel coordinate
+T9	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 3 – S3'	table	Channel 3 – S3 19, 52, 0		n/a	n/a	channel coordinate
+T10	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 4 – 5'	table	Channel 4 – 5 -37, 4, 30		n/a	n/a	channel coordinate
+T11	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 4 – 6'	table	Channel 4 – 6 -58, -15, 44		n/a	n/a	channel coordinate
+T12	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 4 – 7'	table	Channel 4 – 7 -38, -5, 53		n/a	n/a	channel coordinate
+T13	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 4 – 8'	table	Channel 4 – 8 -31, -23, 45		n/a	n/a	channel coordinate
+T14	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 4 – S4'	table	Channel 4 – S4 -35, -14, 40		n/a	n/a	channel coordinate
+T15	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 5 – 7'	table	Channel 5 – 7 -20, -9, 68		n/a	n/a	channel coordinate
+T16	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 5 – 8'	table	Channel 5 – 8 -29, -23, 76		n/a	n/a	channel coordinate
+T17	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 5 – 9'	table	Channel 5 – 9 -11, -12, 82		n/a	n/a	channel coordinate
+T18	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 5 – 10'	table	Channel 5 – 10 -10, -33, 61		n/a	n/a	channel coordinate
+T19	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 5 – S5'	table	Channel 5 – S5 -15, -18, 69		n/a	n/a	channel coordinate
+T20	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 6 – 9'	table	Channel 6 – 9 14, -15, 78		n/a	n/a	channel coordinate
+T21	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 6 – 10'	table	Channel 6 – 10 14, -29, 83		n/a	n/a	channel coordinate
+T22	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 6 – 11'	table	Channel 6 – 11 29, -11, 62		n/a	n/a	channel coordinate
+T23	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 6 – 12'	table	Channel 6 – 12 30, -26, 61		n/a	n/a	channel coordinate
+T24	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 6 – S6'	table	Channel 6 – S6 17, -20, 56		n/a	n/a	channel coordinate
+T25	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 7 – 11'	table	Channel 7 – 11 48, -5, 58		n/a	n/a	channel coordinate
+T26	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 7 – 12'	table	Channel 7 – 12 40, -21, 46		n/a	n/a	channel coordinate
+T27	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 7 – 13'	table	Channel 7 – 13 64, 7, 43		n/a	n/a	channel coordinate
+T28	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 7 – 14'	table	Channel 7 – 14 49, -11, 39		n/a	n/a	channel coordinate
+T29	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 7 – S7'	table	Channel 7 – S7 61, -7, 53		n/a	n/a	channel coordinate
+T30	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 8 – 9'	table	Channel 8 – 9 0, 4, 81		n/a	n/a	channel coordinate
+T31	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 8 – 15'	table	Channel 8 – 15 -2, 24, 73		n/a	n/a	channel coordinate
+T32	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 8 – 16'	table	Channel 8 – 16 6, 23, 66		n/a	n/a	channel coordinate
+T33	10.1126/sciadv.aat3807	Nemani 2018 SM Table S2 row 'Channel 8 – S8'	table	Channel 8 – S8 0, 17, 75		n/a	n/a	channel coordinate

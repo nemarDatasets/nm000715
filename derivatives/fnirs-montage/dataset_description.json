@@ -1,0 +1,22 @@
+{
+  "Name": "fnirs-montage: channel positions of nm000715 stated in its paper (T7p)",
+  "BIDSVersion": "1.10.0",
+  "DatasetType": "derivative",
+  "GeneratedBy": [
+    {
+      "Name": "geomd0 (fNIRS geometry lane)",
+      "Version": "geomd0_v46",
+      "Description": "Channel coordinates as printed in the dataset's paper (paper-round evidence); T7p, heuristic; no optode positions. Raw files unchanged.",
+      "CodeManifestSHA256": "42d176fb3eba0a6386ad5cb9b6b5babe53b80415941f65be53cf229858f231b6"
+    }
+  ],
+  "DatasetLinks": {
+    "raw": "../../"
+  },
+  "SourceDatasets": [
+    {
+      "URL": "bids:raw:",
+      "Version": "d5ad806eb3b47d749a464705b19893819d9923bb"
+    }
+  ]
+}
