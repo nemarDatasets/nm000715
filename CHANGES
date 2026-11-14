@@ -1,3 +1,6 @@
+1.0.12
+  - Funding added: funders and grant numbers as printed in the associated paper (doi:10.1038/s41597-023-02603-3)
+
 1.0.11
   - Name changed to "fNIRS during laparoscopic pattern cutting in surgeons, novices and trainees with or without tES (Kamat et al. 2023)" (was "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)"); README title updated to match
   - GeneratedBy CodeURL now points to the conversion code kept in this deposit (code/); the previous URL did not resolve
