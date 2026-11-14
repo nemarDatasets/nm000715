@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS during laparoscopic pattern cutting in surgeons, novices and trainees with or without tES (Kamat et al. 2023)",
-  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during a simulated laparoscopic pattern cutting task in surgeons, novices and trainees. It covers four studies: Expert-Novice, Learning Curve with FLS training, and long-term and short-term transcranial electrical stimulation (tDCS/tRNS/sham). The data are raw continuous-wave SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the ASTaUND release.",
-  "methods_description": "Continuous-wave fNIRS was recorded during laparoscopic pattern cutting. The Expert-Novice and Learning Curve studies used wavelengths of 690/830 nm, and the tES studies used 760/850 nm. Sampling rates were mostly 20 Hz for Expert-Novice and Learning Curve and 7.8125 Hz for the tES studies. Stimulus events are stored per run as events.tsv files.",
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during a simulated laparoscopic pattern cutting task. Participants were surgeons, novices and trainees, studied across four designs: expert-novice comparison, learning curve, and short-term and long-term transcranial electrical stimulation (tDCS/tRNS vs sham). It comprises 469 SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the ASTaUND public release.",
+  "methods_description": "Continuous-wave fNIRS recordings (raw light intensity, SNIRF) were collected during laparoscopic pattern cutting. The Expert-Novice and Learning Curve studies used 690/830 nm and the tES studies used 760/850 nm. Sampling rates were mostly 20 Hz or 7.8125 Hz. Stimulus events were exported from Homer3-style files.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,24 +30,19 @@
       "term": "fNIRS"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
-    },
-    {
       "term": "laparoscopic surgery"
     },
     {
-      "term": "pattern cutting"
+      "term": "surgical training"
     },
     {
       "term": "transcranial electrical stimulation"
     },
     {
-      "term": "surgical skill learning"
+      "term": "motor learning"
     },
     {
-      "term": "expert-novice"
+      "term": "expertise"
     }
   ],
   "related_identifiers": [
@@ -93,5 +88,15 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "7cf42211fd6ea466a4d5e975f2a9cbfe941dc19e414f54d054e9f109d91f3948"
+  "funding_references": [
+    {
+      "funder_name": "Medical Technology Enterprise Consortium (MTEC)",
+      "award_number": "W81XWH2090019"
+    },
+    {
+      "funder_name": "US Army Futures Command, Combat Capabilities Development Command Soldier Center",
+      "award_number": "W912CG-21-2-0001"
+    }
+  ],
+  "source_hash": "2e057a8dcdc0f4a4864d0bf7e8a023f3c8b7494664c2fb547d779abaa561bb0f"
 }
