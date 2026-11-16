@@ -1,3 +1,6 @@
+1.0.13
+  - Documented the time unit of recordings whose SNIRF files declare it as 'unknown' (read as seconds) in Known issues; signal data were not changed
+
 1.0.12
   - Funding added: funders and grant numbers as printed in the associated paper (doi:10.1038/s41597-023-02603-3)
 
