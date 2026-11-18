@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS during laparoscopic pattern cutting in surgeons, novices and trainees with or without tES (Kamat et al. 2023)",
-  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic pattern cutting in surgeons, novices and trainees. It covers four studies: Expert-Novice, Learning Curve, and Long-Term and Short-Term transcranial electrical stimulation (tES: sham, tDCS, tRNS). It comprises 469 SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the ASTaUND public release.",
-  "methods_description": "Continuous-wave fNIRS was recorded as raw light intensity in SNIRF format during a laparoscopic pattern cutting task. The tES studies used 760/850 nm wavelengths and the Expert-Novice and Learning Curve studies used 690/830 nm. Sampling rates were mainly 7.8125 Hz and 20 Hz, with a few recordings at 25 or 50 Hz. Short-separation channels were included. Stimulus events are stored in events.tsv.",
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic pattern cutting in surgeons, novices and trainees. Four studies are included: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES, the latter two with transcranial electrical stimulation (tDCS, tRNS, sham). It comprises 469 raw continuous-wave SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the ASTaUND release.",
+  "methods_description": "Continuous-wave fNIRS was recorded during laparoscopic pattern cutting tasks. The Expert-Novice and Learning Curve studies used 690/830 nm wavelengths, and the tES studies used 760/850 nm. Sampling rates were mostly 7.8125 Hz for the tES studies and 20 Hz for the others. Raw light intensity was stored in SNIRF files, with events derived from stimulus markers.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -38,7 +38,7 @@
       "term": "laparoscopic surgery"
     },
     {
-      "term": "surgical skill training"
+      "term": "surgical skill assessment"
     },
     {
       "term": "transcranial electrical stimulation"
@@ -100,5 +100,5 @@
     ".txt",
     ".zip"
   ],
-  "source_hash": "2e6e08578173b3cd7b31bce810ce071bf8feaabfcde9ea6c6b86a5f56dc9f5d9"
+  "source_hash": "4db1ecc0bb26e0e5f9632ba356af7adcb0a1153f4aadd971373bc2dfcc9305fc"
 }
