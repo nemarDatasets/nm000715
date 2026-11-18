@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS during laparoscopic pattern cutting in surgeons, novices and trainees with or without tES (Kamat et al. 2023)",
-  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during a simulated laparoscopic pattern cutting task. Participants were surgeons, novices and trainees, studied across four designs: expert-novice comparison, learning curve, and short-term and long-term transcranial electrical stimulation (tDCS/tRNS vs sham). It comprises 469 SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the ASTaUND public release.",
-  "methods_description": "Continuous-wave fNIRS recordings (raw light intensity, SNIRF) were collected during laparoscopic pattern cutting. The Expert-Novice and Learning Curve studies used 690/830 nm and the tES studies used 760/850 nm. Sampling rates were mostly 20 Hz or 7.8125 Hz. Stimulus events were exported from Homer3-style files.",
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic pattern cutting in surgeons, novices and trainees. It covers four studies: Expert-Novice, Learning Curve, and Long-Term and Short-Term transcranial electrical stimulation (tES: sham, tDCS, tRNS). It comprises 469 SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the ASTaUND public release.",
+  "methods_description": "Continuous-wave fNIRS was recorded as raw light intensity in SNIRF format during a laparoscopic pattern cutting task. The tES studies used 760/850 nm wavelengths and the Expert-Novice and Learning Curve studies used 690/830 nm. Sampling rates were mainly 7.8125 Hz and 20 Hz, with a few recordings at 25 or 50 Hz. Short-separation channels were included. Stimulus events are stored in events.tsv.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,19 +30,21 @@
       "term": "fNIRS"
     },
     {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
       "term": "laparoscopic surgery"
     },
     {
-      "term": "surgical training"
+      "term": "surgical skill training"
     },
     {
       "term": "transcranial electrical stimulation"
     },
     {
       "term": "motor learning"
-    },
-    {
-      "term": "expertise"
     }
   ],
   "related_identifiers": [
@@ -67,6 +69,16 @@
       "relation_type": "IsDescribedBy"
     }
   ],
+  "funding_references": [
+    {
+      "funder_name": "Medical Technology Enterprise Consortium (MTEC)",
+      "award_number": "W81XWH2090019"
+    },
+    {
+      "funder_name": "US Army Futures Command, Combat Capabilities Development Command Soldier Center",
+      "award_number": "W912CG-21-2-0001"
+    }
+  ],
   "resource_type_general": "Dataset",
   "resource_type_specific": "fNIRS Dataset",
   "modalities": [
@@ -88,15 +100,5 @@
     ".txt",
     ".zip"
   ],
-  "funding_references": [
-    {
-      "funder_name": "Medical Technology Enterprise Consortium (MTEC)",
-      "award_number": "W81XWH2090019"
-    },
-    {
-      "funder_name": "US Army Futures Command, Combat Capabilities Development Command Soldier Center",
-      "award_number": "W912CG-21-2-0001"
-    }
-  ],
-  "source_hash": "2e057a8dcdc0f4a4864d0bf7e8a023f3c8b7494664c2fb547d779abaa561bb0f"
+  "source_hash": "2e6e08578173b3cd7b31bce810ce071bf8feaabfcde9ea6c6b86a5f56dc9f5d9"
 }
