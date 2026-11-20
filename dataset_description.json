@@ -1,5 +1,5 @@
 {
-  "Name": "fNIRS during laparoscopic pattern cutting in surgeons, novices and trainees with or without tES (Kamat et al. 2023)",
+  "Name": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
