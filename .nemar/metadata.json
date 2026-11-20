@@ -1,9 +1,9 @@
 {
   "version": "2.0",
   "pipeline_stage": "validated",
-  "title": "fNIRS during laparoscopic pattern cutting in surgeons, novices and trainees with or without tES (Kamat et al. 2023)",
-  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings from surgeons, trainees and novices performing a simulated laparoscopic pattern cutting task. Four studies are included (Expert-Novice, Learning Curve, Long-Term tES, Short-Term tES), with or without transcranial electrical stimulation (tDCS/tRNS vs. sham). The release holds 469 raw continuous-wave SNIRF recordings from 60 subjects, converted to BIDS-NIRS from the ASTaUND release.",
-  "methods_description": "Raw continuous-wave fNIRS was recorded during laparoscopic pattern cutting. The Expert-Novice and Learning Curve studies used 690/830 nm and the tES studies used 760/850 nm. Sampling rates were mainly 7.8125 Hz and 20 Hz, with some recordings at 25 or 50 Hz. Stimulus events are stored per run, and the SNIRF files were converted to BIDS without filtering or resampling.",
+  "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)",
+  "description": "Functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic pattern cutting in surgeons, novices and trainees, with or without transcranial electrical stimulation (tES). The release covers four studies (Expert-Novice, Learning Curve, Long-Term tES, Short-Term tES) with 60 subjects and 469 SNIRF recordings, converted to BIDS-NIRS. It supports assessment of neural correlates of surgical skill and learning.",
+  "methods_description": "Continuous-wave fNIRS raw light intensity recorded in SNIRF format during laparoscopic pattern cutting. Wavelengths were 690/830 nm for the Expert-Novice and Learning Curve studies and 760/850 nm for the tES studies. The tES studies used sham, tDCS or tRNS conditions. Sampling rates were mostly 7.8125 or 20 Hz.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -98,7 +98,8 @@
     ".snirf",
     ".tsv",
     ".txt",
+    ".yml",
     ".zip"
   ],
-  "source_hash": "6480b70e4c7faf5a71a0ec9f42b19dfa150f2f9fba2b61034c4848de61a3af70"
+  "source_hash": "2af31b75b122801dc57a05d13b4bf3fa7b316b94e37da273fd29ebe04605b075"
 }
