@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)",
-  "description": "Functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic pattern cutting in surgeons, novices and trainees, with or without transcranial electrical stimulation (tES). The release covers four studies (Expert-Novice, Learning Curve, Long-Term tES, Short-Term tES) with 60 subjects and 469 SNIRF recordings, converted to BIDS-NIRS. It supports assessment of neural correlates of surgical skill and learning.",
-  "methods_description": "Continuous-wave fNIRS raw light intensity recorded in SNIRF format during laparoscopic pattern cutting. Wavelengths were 690/830 nm for the Expert-Novice and Learning Curve studies and 760/850 nm for the tES studies. The tES studies used sham, tDCS or tRNS conditions. Sampling rates were mostly 7.8125 or 20 Hz.",
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during a simulated laparoscopic pattern cutting task. Participants were expert surgeons, novices and trainees, and some received transcranial electrical stimulation (tDCS, tRNS or sham). Four studies are included: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES. The data are raw continuous-wave SNIRF recordings from 60 subjects, converted to BIDS-NIRS.",
+  "methods_description": "Continuous-wave fNIRS was recorded as raw light intensity at 690/830 nm (Expert-Novice and Learning Curve studies) or 760/850 nm (tES studies) during laparoscopic pattern cutting. Sampling rates were mostly 7.8125 Hz for the tES studies and 20 Hz for the others. Recordings were stored as SNIRF files and converted to BIDS with stimulus events.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,6 +30,11 @@
       "term": "fNIRS"
     },
     {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+    },
+    {
       "term": "laparoscopic surgery"
     },
     {
@@ -40,11 +45,6 @@
     },
     {
       "term": "surgical skill learning"
-    },
-    {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     }
   ],
   "related_identifiers": [
@@ -101,5 +101,5 @@
     ".yml",
     ".zip"
   ],
-  "source_hash": "2af31b75b122801dc57a05d13b4bf3fa7b316b94e37da273fd29ebe04605b075"
+  "source_hash": "545fc6f0530b68f9ff3118c2398ca4e6f440eb2685e6f06a1ca6c531f7470745"
 }
