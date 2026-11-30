@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)",
-  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during a simulated laparoscopic pattern cutting task. Participants were expert surgeons, novices and trainees, and some received transcranial electrical stimulation (tDCS, tRNS or sham). Four studies are included: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES. The data are raw continuous-wave SNIRF recordings from 60 subjects, converted to BIDS-NIRS.",
-  "methods_description": "Continuous-wave fNIRS was recorded as raw light intensity at 690/830 nm (Expert-Novice and Learning Curve studies) or 760/850 nm (tES studies) during laparoscopic pattern cutting. Sampling rates were mostly 7.8125 Hz for the tES studies and 20 Hz for the others. Recordings were stored as SNIRF files and converted to BIDS with stimulus events.",
+  "description": "This dataset contains functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic pattern cutting. Participants were expert surgeons, novices, and trainees, some of whom received transcranial electrical stimulation (tDCS/tRNS or sham). It comprises four studies (Expert-Novice, Learning Curve, Long-Term tES, Short-Term tES) with 60 subjects and 469 raw continuous-wave SNIRF recordings, converted to BIDS-NIRS.",
+  "methods_description": "Continuous-wave fNIRS was recorded during laparoscopic pattern cutting tasks. The Expert-Novice and Learning Curve studies used 690/830 nm wavelengths and the tES studies used 760/850 nm. Sampling rates were mainly 7.8125 Hz or 20 Hz, with a few recordings at 25 or 50 Hz. Raw light-intensity data were stored in SNIRF format with stimulus events.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -38,13 +38,13 @@
       "term": "laparoscopic surgery"
     },
     {
-      "term": "pattern cutting"
+      "term": "surgical skill assessment"
     },
     {
       "term": "transcranial electrical stimulation"
     },
     {
-      "term": "surgical skill learning"
+      "term": "motor learning"
     }
   ],
   "related_identifiers": [
@@ -101,5 +101,5 @@
     ".yml",
     ".zip"
   ],
-  "source_hash": "545fc6f0530b68f9ff3118c2398ca4e6f440eb2685e6f06a1ca6c531f7470745"
+  "source_hash": "18c9a7fa6dba16bf1690708adc2411c65529f3290c10c7b224ec65a3f43cb422"
 }
