@@ -1,3 +1,9 @@
+1.0.19 2026-11-30
+  - README: the mapping from source codes to BIDS labels is stated to be in sourcedata/subject_map.tsv (it said the mapping was not included).
+  - sourcedata/README: heading no longer calls this copy private.
+  - No data file changed.
+  - Version in dataset_description.json set to 1.0.19 (was 1.0.18).
+
 1.0.18 2026-11-26
   - README: identifier-screen note on the 1 `local-user-path` finding(s), all in source-release files kept unchanged in `sourcedata/` (authors' or lab-computer account folders in script/log paths, no participant information).
   - Privacy hygiene: replaced the personal Voyager home path in the PATH line of `code/pipeline/fnirs_deposit.sh` with `$HOME/bin`. No data changed.
