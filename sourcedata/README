@@ -1,6 +1,6 @@
 # sourcedata of this NEMAR copy
 
-## figshare_6429713/: the original release, exactly as downloaded
+## figshare_6429713/: the original release (metadata and manifests retained; see notes below)
 
 - Source: figshare figshare_collection:6429713, DOI https://doi.org/10.6084/m9.figshare.c.6429713, URL https://doi.org/10.6084/m9.figshare.c.6429713
 - Title (repository metadata): Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)
@@ -21,3 +21,6 @@ Every original file was screened (archives and office files member by member, HD
 
 - 10.1038_s41597-023-02603-3.pdf: Assessment of Surgical Tasks Using Neuroimaging Dataset (ASTaUND) (https://doi.org/10.1038/s41597-023-02603-3), publishedVersion, licence CC-BY; licence statement and source in paper/LICENSE.txt.
 
+## Updates in this release
+
+- Removed and not included: both redundant 3.2 GB source archives (bids compliant.zip and Raw.zip) because they contained unredacted acquisition dates and exceeded scanner archive limits, and replaced the hardcoded Windows user path in DataQualityAnalysis.m with a relative path. All 469 BIDS SNIRF files under sub-*/**/nirs/ now have MeasurementDate set to 'unknown' with bit-identical signal data.

@@ -1,3 +1,9 @@
+1.0.21 2026-12-02
+  - Omitted 2 redundant original source ZIPs (bids compliant.zip and Raw.zip) from sourcedata/figshare_6429713/ and replaced the hardcoded Windows user path in DataQualityAnalysis.m with a relative path.
+  - Set SNIRF metaDataTags/MeasurementDate to 'unknown' across 469 BIDS SNIRF files under sub-*/**/nirs/ (verified bit-identical signal arrays, time vectors, probe, and stim groups).
+  - Synced DatasetVersion to 1.0.21, removed broken PDF path reference in code/conversion/metadata_overlay/README, and updated README (CC-BY-4.0 licence wording, sourcedata inventory) and sourcedata/README.
+  - Version in dataset_description.json set to 1.0.21 (was 1.0.20).
+
 1.0.20 2026-12-02
   - Enrichment: Name 'Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)' -> author title.
   - Enrichment: SourceDatasets DOI bare.

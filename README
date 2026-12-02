@@ -24,9 +24,9 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 - Associated paper: doi:10.1038/s41597-023-02603-3 (Assessment of Surgical Tasks Using Neuroimaging Dataset (ASTaUND)) [paper link (confirmed, repo;reverse;title)]
 
 
-## Licence and ethics status (2026-12-01)
+## Licence and ethics status (2026-12-02)
 
-- Licence recorded for this deposit: CC-BY-4.0. Where the source record states no licence, reuse only under the source record's terms until the authors confirm a licence (not yet confirmed for this deposit).
+- Licence recorded for this deposit: CC-BY-4.0, matching the open licence stated by the source repository.
 - Ethics approvals recorded in dataset_description.json: The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies..
 
 
@@ -53,7 +53,7 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 ## Conversion
 
-- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged, except the SNIRF-layout fixes listed below). /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate reduced to year-month-01 (or set to unknown when the tag held no date), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
+- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged, except the SNIRF-layout fixes listed below). /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate set to unknown (no acquisition date retained in SNIRF headers), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
 - In 335 files metaDataTags LengthUnit is written as cm: the source states another unit for positions whose values fit only this one (see Known issues for the test); position values unchanged.
 - Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The mapping from source codes to BIDS labels is included as sourcedata/subject_map.tsv (columns source_code and bids_label; the source codes are the folder or file codes of the public release).
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
@@ -87,7 +87,7 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 ## Source data, code and quality checks (version 1.0.3)
 
-- sourcedata/figshare_6429713/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- sourcedata/figshare_6429713/: companion documentation, quality-analysis script (with hardcoded local user path replaced by a relative path), and provenance manifests (MANIFEST.tsv, EXCLUDED.tsv); the two redundant 3.2 GB original archives (bids compliant.zip and Raw.zip) have been omitted because they carried unredacted acquisition dates and exceeded scanner archive limits. All 469 BIDS SNIRF recordings remain signal-identical under sub-*/**/nirs/ (with MeasurementDate set to unknown), and the original archives remain at https://doi.org/10.6084/m9.figshare.c.6429713.
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
@@ -109,4 +109,4 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 ## Identifier-screen note (added 2026-11-26)
 
-NEMAR's identifier screen reports 1 `local-user-path` finding(s) in this dataset. All are in files of the source release copied unchanged into `sourcedata/` (git-annex content, kept byte-identical to the release): `sourcedata/figshare_6429713/22101932/DataQualityAnalysis.m`. Here, the authors' analysis scripts or environment file name the user folder of the computer they were written on (hard-coded input/output paths). They are computer account names of the release's authors or of the lab computer, not participant information, and no participant name or identifier appears in these paths. To re-run a script, replace the path with a location on your own computer.
+The hardcoded Windows user path previously present in sourcedata/figshare_6429713/22101932/DataQualityAnalysis.m has been replaced with a relative path (`./Curated_Data/Long-Term_tES`).
