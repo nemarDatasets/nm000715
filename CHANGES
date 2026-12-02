@@ -1,3 +1,13 @@
+1.0.20 2026-12-02
+  - Enrichment: Name 'Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)' -> author title.
+  - Enrichment: SourceDatasets DOI bare.
+  - Enrichment: README citation section.
+  - Enrichment: README licence/ethics status.
+  - Enrichment: README at-a-glance.
+  - Enrichment: removed 4 doc/image files.
+  - Enrichment: removed stale file reference sourcedata/paper/10.1038_s41597-023-02603-3.pdf from README.
+  - Version in dataset_description.json set to 1.0.20 (was 1.0.19).
+
 1.0.19 2026-11-30
   - README: the mapping from source codes to BIDS labels is stated to be in sourcedata/subject_map.tsv (it said the mapping was not included).
   - sourcedata/README: heading no longer calls this copy private.

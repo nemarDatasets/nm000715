@@ -1,5 +1,5 @@
 {
-  "Name": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)",
+  "Name": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
@@ -30,7 +30,7 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "doi:10.6084/m9.figshare.c.6429713",
+      "DOI": "10.6084/m9.figshare.c.6429713",
       "URL": "https://doi.org/10.6084/m9.figshare.c.6429713"
     }
   ],
@@ -43,5 +43,5 @@
     "Medical Technology Enterprise Consortium (MTEC) (award #W81XWH2090019; 2020–628)",
     "US Army Futures Command, Combat Capabilities Development Command Soldier Center (STTC cooperative research agreement #W912CG-21-2-0001)"
   ],
-  "Version": "1.0.19"
+  "Version": "1.0.20"
 }
