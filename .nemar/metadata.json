@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)",
-  "description": "ASTaUND is a functional near-infrared spectroscopy (fNIRS) dataset recorded during simulated laparoscopic surgical training tasks (pattern cutting). It covers 60 participants across four studies: Expert-Novice, Learning Curve, and Long-Term and Short-Term transcranial electrical stimulation (tES). The data are provided as 469 SNIRF recordings of raw continuous-wave light intensity, converted to BIDS-NIRS from the public figshare release.",
-  "methods_description": "Continuous-wave fNIRS was recorded during pattern-cutting tasks on a simulated laparoscopic trainer. Expert-Novice and Learning Curve studies used 690/830 nm wavelengths, and the tES studies used 760/850 nm. Sampling rates were 7.8125, 20, 25 or 50 Hz depending on the study. The tES studies compared sham, tDCS and tRNS conditions. Raw SNIRF signals were copied without filtering or resampling into BIDS-NIRS.",
+  "description": "ASTaUND is a labeled functional near-infrared spectroscopy (fNIRS) dataset recorded during simulated laparoscopic surgical training (pattern cutting). It comprises four studies (Expert-Novice, Learning Curve, Long-Term tES, Short-Term tES) with 60 participants and 469 SNIRF recordings. This copy is a BIDS-NIRS conversion that preserves the raw continuous-wave optical intensity.",
+  "methods_description": "Continuous-wave fNIRS recordings were acquired during simulated laparoscopic pattern-cutting tasks. The Expert-Novice and Learning Curve studies used 690/830 nm wavelengths, and the transcranial electrical stimulation (tES) studies used 760/850 nm. Sampling rates range from 7.8125 to 50 Hz depending on the study. The original SNIRF files were converted to BIDS-NIRS without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -85,9 +85,10 @@
     "nirs"
   ],
   "sizes": [
-    "12.01 GB (871 files)"
+    "15.89 GB (1340 files)"
   ],
   "formats": [
+    ".html",
     ".json",
     ".m",
     ".md",
@@ -98,5 +99,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "a75b40f9d36372d5bdeba7bdc5dcba21c65d2afdda2d33e20e5e1fe603f47fef"
+  "source_hash": "3747c30b44062c25e79e3b5646bff57b7844f590875139b2645862ae69e4c85f"
 }
