@@ -11,28 +11,28 @@ Labeled Datasets using functional near infrared spectroscopic recordings on a si
 
 ## Citation and contact
 
-Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuoto, Lora, Hackett, Matthew, Norfleet, Jack, Schwaitzberg, Steven, De, Suvranu, Intes, Xavier. "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)". https://doi.org/10.6084/m9.figshare.c.6429713. This deposit is a signal-identical BIDS conversion of that release.
+Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuoto, Lora, Hackett, Matthew, Norfleet, Jack, Schwaitzberg, Steven, De, Suvranu, Intes, Xavier. "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)". https://doi.org/10.6084/m9.figshare.c.6429713.v1 (Version 1). This deposit is a BIDS-NIRS conversion of that release preserving raw continuous-wave optical intensity sample values.
 
 ## Source
 
 - Repository: figshare (figshare_collection:6429713)
-- Dataset DOI: https://doi.org/10.6084/m9.figshare.c.6429713
-- URL: https://doi.org/10.6084/m9.figshare.c.6429713
+- Dataset DOI: https://doi.org/10.6084/m9.figshare.c.6429713.v1 (Version 1)
+- URL: https://springernature.figshare.com/collections/Assessment_of_Surgical_TAsks_Using_Neuroimaging_Dataset_ASTaUND_/6429713/1
 - Creators (repository metadata): Kamat, Anil; Eastmond, Condell; Gao, Yuanyuan; Nemani, Arun; Yanik, Erim; Cavuoto, Lora; Hackett, Matthew; Norfleet, Jack; Schwaitzberg, Steven; De, Suvranu; Intes, Xavier
 - Publication year: 2023
 - Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
 - Associated paper: doi:10.1038/s41597-023-02603-3 (Assessment of Surgical Tasks Using Neuroimaging Dataset (ASTaUND)) [paper link (confirmed, repo;reverse;title)]
 
 
-## Licence and ethics status (2026-12-02)
+## Licence and ethics status (2026-12-11)
 
-- Licence recorded for this deposit: CC-BY-4.0, matching the open licence stated by the source repository.
-- Ethics approvals recorded in dataset_description.json: The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies..
+- Licence recorded for this deposit: CC-BY-4.0 (the DataCite record for Figshare collection 10.6084/m9.figshare.c.6429713.v1 declares CC-BY-4.0, and all four component Figshare items 10.6084/m9.figshare.23643138.v1, 23643336.v1, 22101932.v1, and 22096859.v1 declare CC0-1.0; compatible with CC-BY-4.0).
+- Ethics approvals recorded in dataset_description.json: The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies.
 
 
 ## At a glance
 
-- 60 participant(s); 469 SNIRF recording(s); task(s): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting; sampling 25.0 Hz (conversion is signal-identical; details in Conversion below).
+- 60 participant(s); 469 SNIRF recording(s); task(s): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting; sampling 25.0 Hz (raw continuous-wave optical intensity preserved; details in Conversion below).
 
 ## Contents of this copy
 
@@ -55,7 +55,7 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 - SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged, except the SNIRF-layout fixes listed below). /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate set to unknown (no acquisition date retained in SNIRF headers), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
 - In 335 files metaDataTags LengthUnit is written as cm: the source states another unit for positions whose values fit only this one (see Known issues for the test); position values unchanged.
-- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The mapping from source codes to BIDS labels is included as sourcedata/subject_map.tsv (columns source_code and bids_label; the source codes are the folder or file codes of the public release).
+- Subject labels: upstream participant identifiers across the four sub-studies are preserved directly, with Short-Term_tES sub-S1..sub-S12 disambiguated as sub-tESsubS1..sub-tESsubS12 so they remain distinct from Learning_Curve sub-S1..sub-S8 across all 60 participants; no separate subject-code crosswalk table is distributed in the public tree.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - 469 of 469 converted files open with mne.io.read_raw_snirf (MNE-Python).
 
@@ -87,14 +87,19 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 ## Source data, code and quality checks (version 1.0.3)
 
-- sourcedata/figshare_6429713/: companion documentation, quality-analysis script (with hardcoded local user path replaced by a relative path), and provenance manifests (MANIFEST.tsv, EXCLUDED.tsv); the two redundant 3.2 GB original archives (bids compliant.zip and Raw.zip) have been omitted because they carried unredacted acquisition dates and exceeded scanner archive limits. All 469 BIDS SNIRF recordings remain signal-identical under sub-*/**/nirs/ (with MeasurementDate set to unknown), and the original archives remain at https://doi.org/10.6084/m9.figshare.c.6429713.
+- sourcedata/figshare_6429713/: companion documentation, quality-analysis script (with hardcoded local user path replaced by a relative path), and provenance manifests (MANIFEST.tsv, EXCLUDED.tsv); the two redundant 3.2 GB original archives (bids compliant.zip and Raw.zip) have been omitted because they carried unredacted acquisition dates and exceeded scanner archive limits. All 469 BIDS SNIRF recordings preserve raw optical intensity values under sub-*/**/nirs/ (with MeasurementDate set to unknown), and the original archives remain at https://doi.org/10.6084/m9.figshare.c.6429713.v1.
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
 
 ## Reproducing the corrected copy
 
-- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and this copy's own source-code map (sourcedata/subject_map.tsv), original releases and conversion inputs (sourcedata/conversion_inputs/). Existing subject/session labels are pinned. Post-conversion metadata (including later paper matches) is preserved explicitly in code/conversion/metadata_overlay/; signal data always comes from the source converter.
+- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and conversion inputs (sourcedata/conversion_inputs/{census_row.json,plan_row.json}) against the pinned upstream release https://doi.org/10.6084/m9.figshare.c.6429713.v1 (subject-code crosswalk tables, oversized census measurement dumps, and redundant shadow overlay copies are omitted from the public BIDS repository).
+
+## Quality-control derivatives
+
+- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, and `report.html`) generated during NEMAR curation under the CC-BY-4.0 licence; it is not part of the upstream Figshare collection.
+- `derivatives/fnirs-montage/` records paper-reported channel coordinates (tier T7p).
 
 ## Paper and verification
 

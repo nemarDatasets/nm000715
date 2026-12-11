@@ -1,4 +1,4 @@
-Licence of the original release (figshare_collection:6429713) as stated by the source: CC-BY-4.0
+Licence of the original release (doi:10.6084/m9.figshare.c.6429713.v1, Version 1) as stated by DataCite rightsList: CC-BY-4.0
+Component Figshare item licences (23643138.v1, 23643336.v1, 22101932.v1, 22096859.v1): CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 Licence URL: https://creativecommons.org/licenses/by/4.0/legalcode
-Licence statement source: DataCite rightsList
-Redistribution (census reading of the licence): open
+Redistribution: open (compatible)

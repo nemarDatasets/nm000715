@@ -17,7 +17,7 @@
     "Intes, Xavier"
   ],
   "ReferencesAndLinks": [
-    "https://doi.org/10.6084/m9.figshare.c.6429713",
+    "https://doi.org/10.6084/m9.figshare.c.6429713.v1",
     "https://doi.org/10.1038/s41597-023-02603-3"
   ],
   "GeneratedBy": [
@@ -30,12 +30,13 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "10.6084/m9.figshare.c.6429713",
-      "URL": "https://doi.org/10.6084/m9.figshare.c.6429713"
+      "DOI": "10.6084/m9.figshare.c.6429713.v1",
+      "URL": "https://springernature.figshare.com/collections/Assessment_of_Surgical_TAsks_Using_Neuroimaging_Dataset_ASTaUND_/6429713/1",
+      "Version": "1"
     }
   ],
   "HowToAcknowledge": "Please cite the original data release and the associated paper (doi:10.1038/s41597-023-02603-3).",
-  "DatasetVersion": "1.0.21",
+  "DatasetVersion": "1.0.22",
   "EthicsApprovals": [
     "The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies."
   ],
@@ -43,5 +44,5 @@
     "Medical Technology Enterprise Consortium (MTEC) (award #W81XWH2090019; 2020–628)",
     "US Army Futures Command, Combat Capabilities Development Command Soldier Center (STTC cooperative research agreement #W912CG-21-2-0001)"
   ],
-  "Version": "1.0.21"
+  "Version": "1.0.22"
 }

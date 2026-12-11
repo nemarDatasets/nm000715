@@ -5,10 +5,9 @@
 - conversion/run.sh: re-runs the conversion from sourcedata/figshare_6429713/ into a new directory (python + requirements.txt).
 - pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.
 - review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.
-- qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv, PNG plots); see qc/README.
+- qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv; diagnostic plots omitted); see qc/README.
 - processing/: config.py (MNE-BIDS-Pipeline-style settings) + fnirs_pipeline.py: one-command processing into derivatives/.
 - summary.json: conversion summary written by the converter.
-- Left out by the privacy screen (2 files): code/review/figshare_collection_6429713.md (date,forbidden_token); code/conversion/inputs/census_measure.json (forbidden_token)
 
 ## Corrected-copy reproduction
 
