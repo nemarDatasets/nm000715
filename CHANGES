@@ -1,4 +1,4 @@
-1.0.22 2026-12-11
+1.0.22 2026-12-12
   - Name aligned to "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)" across dataset_description.json, README, and quality-control metadata.
   - Pinned versioned Figshare collection DOI 10.6084/m9.figshare.c.6429713.v1 (Version "1") in SourceDatasets and documented collection and component-item rights in README.
   - Omitted sourcedata/subject_map.tsv, sourcedata/paper/, oversized debug reports (conv_validator.json, conv_conversion_report.json, census_measure.json), and redundant code/conversion/metadata_overlay/ files, reconciled README and sourcedata/README with the repository tree, and added the 4-file derivatives/neuralreport/ quality-control summary tracked in regular Git via .gitattributes.
