@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)",
-  "description": "The Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) contains functional near-infrared spectroscopy (fNIRS) recordings collected during simulated laparoscopic surgical training (pattern cutting). It comprises four studies (Expert-Novice, Learning Curve, Long-Term tES, Short-Term tES) with 60 participants and 469 SNIRF recordings. This copy is a BIDS-NIRS conversion of the public figshare release that preserves raw continuous-wave optical intensity.",
-  "methods_description": "Continuous-wave fNIRS was recorded during laparoscopic pattern-cutting tasks across four studies, using wavelengths of 690/830 nm (Expert-Novice, Learning Curve) and 760/850 nm (tES studies), with sampling rates of 7.8125, 20, 25 and 50 Hz. The tES studies applied sham, tDCS or tRNS stimulation. Recordings were converted to BIDS-NIRS (SNIRF) without filtering or resampling.",
+  "description": "ASTaUND is a functional near-infrared spectroscopy (fNIRS) dataset recorded during simulated laparoscopic surgical training, specifically the pattern cutting task. It comprises 60 participants and 469 SNIRF recordings across four studies: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES. This copy is a BIDS-NIRS conversion of the public figshare release, preserving raw continuous-wave optical intensity.",
+  "methods_description": "fNIRS continuous-wave recordings were acquired during laparoscopic pattern cutting tasks at 7.8125, 20, 25 and 50 Hz with 64-72 channels per recording. The Expert-Novice and Learning Curve studies used 690/830 nm wavelengths. The tES studies used 760/850 nm and included sham, tDCS and tRNS stimulation conditions. Files were stored as SNIRF and converted to BIDS-NIRS without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -44,10 +44,7 @@
       "term": "transcranial electrical stimulation"
     },
     {
-      "term": "motor learning"
-    },
-    {
-      "term": "expert-novice"
+      "term": "motor skill learning"
     }
   ],
   "related_identifiers": [
@@ -107,5 +104,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "49de501f6ee2a74a01869ca246fa8f004c1aed35f1685e25a3ced2415402bcae"
+  "source_hash": "c8923ce2d3547f8e3e9ee171b79252aa8728e7f1f36ee60fb85ec10cd90e2862"
 }
