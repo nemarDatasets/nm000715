@@ -32,7 +32,7 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 ## At a glance
 
-- 60 participant(s); 469 SNIRF recording(s); task(s): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting; sampling 7.8125, 20, 25, and 50 Hz (raw continuous-wave optical intensity preserved; details in Conversion below).
+- 60 participant(s); 469 SNIRF recording(s); task(s): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting; 64, 66, and 72 channels per recording; sampling 7.8125, 20, 25, and 50 Hz (raw continuous-wave optical intensity preserved; details in Conversion below).
 
 ## Contents of this copy
 
