@@ -32,7 +32,7 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 ## At a glance
 
-- 60 participant(s); 469 SNIRF recording(s); task(s): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting; sampling 25.0 Hz (raw continuous-wave optical intensity preserved; details in Conversion below).
+- 60 participant(s); 469 SNIRF recording(s); task(s): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting; sampling 7.8125, 20, 25, and 50 Hz (raw continuous-wave optical intensity preserved; details in Conversion below).
 
 ## Contents of this copy
 
@@ -115,3 +115,10 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 ## Identifier-screen note (added 2026-11-26)
 
 The hardcoded Windows user path previously present in sourcedata/figshare_6429713/22101932/DataQualityAnalysis.m has been replaced with a relative path (`./Curated_Data/Long-Term_tES`).
+
+## Directory layout
+- `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`: BIDS root metadata and official CC-BY-4.0 license text.
+- `sub-*/`: 60 subject directories containing 469 SNIRF fNIRS recordings across 4 surgical training tasks (`ExpNovPatternCutting`, `LearningCurvePatternCutting`, `LongTermtESPatternCutting`, `ShortTermtESPatternCutting`) with per-file `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.
+- `sourcedata/`: upstream Figshare collection manifests (`MANIFEST.tsv`, `EXCLUDED.tsv`), `DataQualityAnalysis.m`, provenance notes (`sourcedata/README`, `sourcedata/LICENCE-source.txt`), and conversion input summaries.
+- `code/`: BIDS-NIRS conversion, QC, and paper-match scripts/reports.
+- `derivatives/neuralreport/` and `derivatives/fnirs-montage/`: automated signal-quality report and optode montage coordinates.

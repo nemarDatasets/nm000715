@@ -41,8 +41,8 @@
     "The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies."
   ],
   "Funding": [
-    "Medical Technology Enterprise Consortium (MTEC) (award #W81XWH2090019; 2020–628)",
+    "Medical Technology Enterprise Consortium (MTEC) (award #W81XWH2090019; 2020\u2013628)",
     "US Army Futures Command, Combat Capabilities Development Command Soldier Center (STTC cooperative research agreement #W912CG-21-2-0001)"
   ],
-  "Version": "1.0.22"
+  "Version": "1.0.23"
 }

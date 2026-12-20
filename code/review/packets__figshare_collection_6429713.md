@@ -1,9 +1,9 @@
 # Review packet: figshare_collection_6429713
 
 - cid: figshare_collection:6429713 | family: snirf | census format: snirf | device: unknown | licence: CC-BY-4.0 | census hours 141.27 | census participants 60
-- BIDS tree: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/work/figshare_collection_6429713/bids
-- converter snapshot: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/f39c2bb7ec/scripts/fnirs_bids (commit f39c2bb7ec)
-- dataset config: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/f39c2bb7ec/scripts/fnirs_bids/configs/figshare_collection_6429713.json
+- BIDS tree: <PATH_TO_DATA>
+- converter snapshot: <PATH_TO_DATA> (commit f39c2bb7ec)
+- dataset config: <PATH_TO_DATA>
 
 ## Gate report
 ```json

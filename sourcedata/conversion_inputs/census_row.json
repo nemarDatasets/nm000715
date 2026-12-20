@@ -94,7 +94,7 @@
  "size_gb": "6.35",
  "checksums_available": "yes",
  "checksums_src": "repository checksums verified for 4 files at download",
- "local_path": "/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103/data/figshare_collection/6429713",
+ "local_path": "<PATH_TO_DATA>",
  "mirrors": "figshare:23643336 (decide-loop duplicate)",
  "flags": "none",
  "notes": "measured 141.50 h vs paper 141.27 h (+0%) | measured 52 subjects vs paper 60",
