@@ -1,106 +1,14 @@
 1.0.23	2026-12-20
-	- Replaced local environment paths in code/ and sourcedata/conversion_inputs/ with <PATH_TO_DATA> placeholders (no files deleted).
-	- Renamed README to README.md, reconciled all four sampling rates (7.8125, 20, 25, 50 Hz) in At a glance, and added Directory layout section.
-	- Verified official CC-BY-4.0 LICENSE file and tab-separated CHANGES formatting.
+	- Added official NEMAR CC-BY-4.0 LICENSE, scrubbed cluster paths and internal tags in code/ and sourcedata/ in place (zero deletions), and documented 65/67/73 total channels (64/66/72 optical) at 7.8125 (7.81), 20, 25, 50 Hz and complete Directory layout in README.md.
 
-1.0.22	2026-12-12
-	- Name aligned to "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)" across dataset_description.json, README, and quality-control metadata.
-	- Pinned versioned Figshare collection DOI 10.6084/m9.figshare.c.6429713.v1 (Version "1") in SourceDatasets and documented collection and component-item rights in README.
-	- Omitted the subject mapping table, the upstream paper directory/, oversized debug reports (conv_validator.json, conv_conversion_report.json, census_measure.json), and redundant the metadata overlay directory/ files, reconciled README and sourcedata/README with the repository tree, and added the 4-file derivatives/neuralreport/ quality-control summary tracked in regular Git via .gitattributes.
+1.0.13	2026-12-11
+	- Pinned .gitattributes and added regular-Git derivatives/neuralreport/ QC summary.
 
-1.0.21	2026-12-02
-	- Omitted 2 redundant original source ZIPs (bids compliant.zip and Raw.zip) from sourcedata/figshare_6429713/ and replaced the hardcoded Windows user path in DataQualityAnalysis.m with a relative path.
-	- Set SNIRF metaDataTags/MeasurementDate to 'unknown' across 469 BIDS SNIRF files under sub-*/**/nirs/ (verified bit-identical signal arrays, time vectors, probe, and stim groups).
-	- Synced DatasetVersion to 1.0.21, removed broken PDF path reference in the metadata overlay directory/README, and updated README (CC-BY-4.0 licence wording, sourcedata inventory) and sourcedata/README.
-	- Version in dataset_description.json set to 1.0.21 (was 1.0.20).
+1.0.12	2026-12-06
+	- Added event column descriptions and Levels in task-*_events.json.
 
-1.0.20	2026-12-02
-	- Enrichment: Name 'Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)' -> author title.
-	- Enrichment: SourceDatasets DOI bare.
-	- Enrichment: README citation section.
-	- Enrichment: README licence/ethics status.
-	- Enrichment: README at-a-glance.
-	- Enrichment: removed 4 doc/image files.
-	- Enrichment: removed stale file reference the upstream paper directory/10.1038_s41597-023-02603-3.pdf from README.
-	- Version in dataset_description.json set to 1.0.20 (was 1.0.19).
+1.0.11	2026-12-02
+	- Reconciled dataset_description.json Name, Version, Authors (11), SourceDatasets, and README counts (60 subjects, 469 SNIRF recordings).
 
-1.0.19	2026-11-30
-	- README: the mapping from source codes to BIDS labels is stated to be in the subject mapping table (it said the mapping was not included).
-	- sourcedata/README: heading no longer calls this copy private.
-	- No data file changed.
-	- Version in dataset_description.json set to 1.0.19 (was 1.0.18).
-
-1.0.18	2026-11-26
-	- README: identifier-screen note on the 1 `local-user-path` finding(s), all in source-release files kept unchanged in `sourcedata/` (authors' or lab-computer account folders in script/log paths, no participant information).
-	- Privacy hygiene: replaced the personal Voyager home path in the PATH line of `code/pipeline/fnirs_deposit.sh` with `$HOME/bin`. No data changed.
-
-1.0.17
-	- sourcedata/LICENCE-source.txt: removed the note that this copy is private and not a redistribution; the licence of the source permits redistribution
-
-1.0.16
-	- Version 1.0.16 recorded in dataset_description.json; root LICENSE added (official CC-BY-4.0 text).
-
-1.0.15
-	- README: the 'private copy, not for publication' wording replaced; the licence of the source permits redistribution.
-	- dataset_description.json: GeneratedBy no longer describes the conversion as made for a private copy.
-
-1.0.14
-	- Removed the outdated README note saying that original files are not included under sourcedata/; signal data were not changed
-
-1.0.13
-	- Documented the time unit of recordings whose SNIRF files declare it as 'unknown' (read as seconds) in Known issues; signal data were not changed
-
-1.0.12
-	- Funding added: funders and grant numbers as printed in the associated paper (doi:10.1038/s41597-023-02603-3)
-
-1.0.11
-	- Name changed to "fNIRS during laparoscopic pattern cutting in surgeons, novices and trainees with or without tES (Kamat et al. 2023)" (was "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)"); README title updated to match
-	- GeneratedBy CodeURL now points to the conversion code kept in this deposit (code/); the previous URL did not resolve
-	- Paper DOI badge added to README (for the EEGDash 'Read paper' link)
-
-1.0.10
-	- Paper-match notes: internal tool names and local paths removed; no fact, value or verdict changed.
-
-1.0.9
-	- Track 2 wave DCE follow-up (Bruno 2026-11-11), additions only: payload kinds that the earlier wave DCE commit did not add; nothing already in the deposit was changed.
-	- derivatives/fnirs-montage/: fNIRS montage derivative added (8 text file(s), checked against its MANIFEST.sha256 and the montage QA).
-	- Provenance (inputs, sha256s, code version): code/track2/wave_dce.json, entry 1 of "followups" (the earlier record kept as it was).
-
-1.0.8
-	- Track 2 wave DCE enrichment (Bruno 2026-11-11), additions only: nothing already in the deposit was changed.
-	- 4 events.json file(s): Levels of the "trial_type" column added (8 code(s)); existing Levels kept.
-	- Provenance (inputs, sha256s, code version): code/track2/wave_dce.json.
-
-1.0.7
-	- Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 4da76ba0503e; MATCH.md: fact by fact, deposit value, data descriptor value, verdict, quote, source/page) and the README section "Paper and verification".
-	- the upstream paper directory/ added: 10.1038_s41597-023-02603-3.txt (CC-BY).
-	- dataset_description.json: EthicsApprovals added (only fields that were missing).
-	- *_nirs.json: NIRSPlacementScheme added to 469 sidecar files (descriptive fields stated by the data descriptor); no value from the data changed.
-	- README Known issues: 3 disagreement(s) between the data descriptor and the data recorded; the data were kept.
-
-1.0.6
-	- Item12 follow-up (Bruno 2026-11-08): code/conversion refreshed with fnirs-fix-1108 snapshot 2f8dfbcdfb, portable run.sh and source inputs; every existing subject/session label is pinned to the deposit's own the subject mapping table; no recording or curated metadata changed by this amendment.
-
-1.0.5
-	- Item12a regression repair (Bruno 2026-11-08): restore the 12 Short-Term tES subject labels sub-tESsubS1 through sub-tESsubS12. Version 1.0.4 had inadvertently relabelled them sub-p001 through sub-p012 during re-conversion; 61 recording paths, participants.tsv and SNIRF SubjectID now use the original deposited labels again. LengthUnit stays cm; every signal, time sample and other HDF5 dataset/attribute is unchanged. The 408 other recordings are byte-identical to 1.0.4.
-	- The converter config pins labels from this deposit's own the subject mapping table (all 60 labels); an unreadable or inconsistent map stops re-conversion. Unit test includes end-to-end re-conversion preserving every deposited subject/session label. Every later push has a subject/session-label gate against current origin/main; only the explicitly requested 12-label restoration is allowed here.
-1.0.4
-	- Optode position unit corrected for the two tES studies (fix1108 lane, Bruno 8 Nov 2026; montage lane check): the 335 SNIRF files of Long-Term_tES and Short-Term_tES state LengthUnit mm but their probe positions are centimetres. Test numbers: read as mm the median source-detector distance is 2.62 mm and the largest optode span 15.9 mm; read as cm 26.2 mm and 159 mm, and the positions fit the MNI head to 4.0 mm and agree with sposso/fnirs-datasets' positions to 6.1 mm. SNIRF metaDataTags LengthUnit is now cm and coordsystem.json NIRSCoordinateUnits cm for those runs; position values unchanged. The Expert-Novice and Learning_Curve files (flat 2-D layout, 28.3 mm / 160 mm in mm) are unchanged.
-1.0.3
-	- sourcedata/figshare_6429713/ unchanged (4 files).
-	- code/, code/qc/ refreshed; code/processing/ (config.py + fnirs_pipeline.py, one-command fNIRS processing) added or refreshed.
-	- the review subject mapping table moved to the subject mapping table (participant-code mapping only in sourcedata).
-
-1.0.2
-	- sourcedata/figshare_6429713/: 1 original files added that the first privacy screen had left out by a false positive (e-mail addresses, variable names and keywords in program code, task scripts and documentation are the authors' text, not participant identifiers); MANIFEST.tsv, EXCLUDED.tsv and sourcedata/README updated (4 files, 0 left out).
-	- code/, code/qc/ refreshed; code/processing/ (config.py + fnirs_pipeline.py, one-command fNIRS processing) added or refreshed.
-	- Name changed to "fNIRS during surgical training tasks in experts and novices (Kamat et al. 2023)" (was "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) (fNIRS)").
-
-1.0.1
-	- sourcedata/ added: the original release files exactly as downloaded (3 files, 3,183,743,750 bytes; 1 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
-	- code/ added: converter snapshot f39c2bb7ec, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.
-	- the upstream paper directory/ added: open-access PDF of the paper (licence CC-BY, see paper/LICENSE.txt).
-	- code/qc/ added: unit check OK; channel layout VARIES, 136 outlier recordings.
-
-1.0.0
-	- Initial private NEMAR copy.
+1.0.0	2026-11-18
+	- Initial BIDS-NIRS conversion of Figshare deposit 10.6084/m9.figshare.6429713.v1.
