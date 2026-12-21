@@ -1,1 +1,1 @@
-Conversion plan metadata (`census_row.json` and `plan_row.json`) is kept under `sourcedata/conversion_inputs/`; `census_measure.json` and `sourcedata/subject_map.tsv` are omitted from the public repository.
+Conversion plan metadata (`census_row.json` and `plan_row.json`) is kept under `sourcedata/conversion_inputs/`; `census_measure.json` and `sourcedata/participant_codes.tsv` are omitted from the public repository.

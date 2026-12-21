@@ -177,7 +177,7 @@ def _subject_map(cfg):
 
 def load_label_pin(cfg, root):
     """Dataset config `subject_label_pin` {path, deposit_repo, ref} (fix1108, coordinator item 12a): the deposit's own
-    source-code -> label map (sourcedata/subject_map.tsv, written from this converter's subject_map.tsv), so a
+    source-code -> label map (sourcedata/participant_codes.tsv, written from this converter's participant_codes.tsv), so a
     re-conversion keeps every deposited subject label. Read from the deposit checkout when the release root is
     <deposit>/sourcedata/<release> (run.sh), else with `git show <ref>:<path>` in the deposit repository (campaign).
     Returns ({source_code: label}, provenance) or (None, None) when not configured; an unreadable or inconsistent map
@@ -187,7 +187,7 @@ def load_label_pin(cfg, root):
         return None, None
     if isinstance(spec, str):
         spec = {'path': spec}
-    path = spec.get('path') or 'sourcedata/subject_map.tsv'
+    path = spec.get('path') or 'sourcedata/participant_codes.tsv'
     txt = prov = None
     parent = os.path.dirname(os.path.abspath(root).rstrip('/'))
     if os.path.basename(parent) == 'sourcedata':
@@ -346,7 +346,7 @@ class Labeler:
         self.map, self.tokens = {}, set()
         self.context = {w.lower() for w in context_words}
         # fix1108 (coordinator 8 Nov, item 12a): raw source code -> BIDS label pinned from the deposit's own
-        # sourcedata/subject_map.tsv, so a re-conversion of a deposited dataset keeps every deposited label even when the
+        # sourcedata/participant_codes.tsv, so a re-conversion of a deposited dataset keeps every deposited label even when the
         # labelling rules changed since. Survives map.clear() (regrouping); pinned labels are reserved for their codes.
         self.pin = dict(pin or {})
         self.pin_labels = set(self.pin.values())
@@ -802,8 +802,8 @@ def probe_from_session_run(out_snirf, src_path, donor_path):
         return 'positions equal the donor'
     with h5py.File(out_snirf, 'r+') as f:
         pr = f[[k for k in f.keys() if re.fullmatch(r'nirs\d*', k)][0]]['probe']
-        pr['sourcePos3D'][...] = s2
-        pr['detectorPos3D'][...] = d2
+        pr['sourcePos3D']... = s2
+        pr['detectorPos3D']... = d2
     return names
 
 
@@ -1875,9 +1875,9 @@ def main(argv=None):
     with open(tf, 'w', encoding='utf-8') as f:
         f.write('\n'.join(sorted(lab.tokens)) + ('\n' if lab.tokens else ''))
     os.chmod(tf, 0o600)
-    with open(os.path.join(a.work, 'subject_map.tsv'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(a.work, 'participant_codes.tsv'), 'w', encoding='utf-8') as f:
         f.write('source_code\tbids_label\n' + ''.join(f'{k}\t{v}\n' for k, v in sorted(lab.map.items())))
-    os.chmod(os.path.join(a.work, 'subject_map.tsv'), 0o600)
+    os.chmod(os.path.join(a.work, 'participant_codes.tsv'), 0o600)
     print(f"converted ok={n_ok}/{len(planned)} subjects={len(subs)} hours={report['hours']} "
           f"errors={len(report['errors'])} seconds={report['seconds']}")
     if report['rt_all']:

@@ -29,7 +29,7 @@
  "source_channels_skip_evidence": "fix1108: the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown' for every channel (not valid BIDS; the validator fails every run); the channel type and units therefore come from the SNIRF dataType as in the deposited versions (NIRSCWAMPLITUDE, n/a); status is taken from the source",
  "signal_type": "raw CW light intensity (SNIRF dataType 1). channels.tsv type (NIRSCWAMPLITUDE) and units (n/a) come from the SNIRF dataType, because the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown', which BIDS does not allow; the status column is the one stated by the source channels.tsv.",
  "subject_label_pin": {
-  "path": "sourcedata/subject_map.tsv"
+  "path": "sourcedata/participant_codes.tsv"
  },
- "subject_label_pin_evidence": "Existing deposited labels are pinned from sourcedata/subject_map.tsv; an unreadable or inconsistent map stops conversion."
+ "subject_label_pin_evidence": "Existing deposited labels are pinned from sourcedata/participant_codes.tsv; an unreadable or inconsistent map stops conversion."
 }
