@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)",
-  "description": "ASTaUND is a functional near-infrared spectroscopy (fNIRS) dataset recorded during simulated laparoscopic surgical training, specifically the pattern cutting task. It comprises 60 participants and 469 SNIRF recordings across four studies: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES. This copy is a BIDS-NIRS conversion of the public figshare release, preserving raw continuous-wave optical intensity.",
-  "methods_description": "fNIRS continuous-wave recordings were acquired during laparoscopic pattern cutting tasks at 7.8125, 20, 25 and 50 Hz with 64-72 channels per recording. The Expert-Novice and Learning Curve studies used 690/830 nm wavelengths. The tES studies used 760/850 nm and included sham, tDCS and tRNS stimulation conditions. Files were stored as SNIRF and converted to BIDS-NIRS without filtering or resampling.",
+  "description": "The Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) contains functional near-infrared spectroscopy (fNIRS) recordings acquired during simulated laparoscopic surgical training tasks. It covers 60 participants and 469 SNIRF recordings across four studies: Expert-Novice, Learning Curve, Long-Term tES, and Short-Term tES, all using pattern-cutting tasks. This copy is a BIDS-NIRS conversion that preserves raw continuous-wave optical intensity.",
+  "methods_description": "Continuous-wave fNIRS recordings (760/850 nm for the tES studies; 690/830 nm for Expert-Novice and Learning Curve) were collected at sampling rates of 7.8125, 20, 25, and 50 Hz with 64 to 72 channels per recording during simulated laparoscopic pattern-cutting tasks. Source SNIRF files were converted to BIDS-NIRS without filtering, resampling, or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,21 +30,19 @@
       "term": "fNIRS"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "functional near-infrared spectroscopy"
     },
     {
-      "term": "laparoscopic surgery training"
+      "term": "surgical training"
     },
     {
-      "term": "pattern cutting"
+      "term": "laparoscopic simulation"
     },
     {
       "term": "transcranial electrical stimulation"
     },
     {
-      "term": "motor skill learning"
+      "term": "motor learning"
     }
   ],
   "related_identifiers": [
@@ -104,5 +102,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "c8923ce2d3547f8e3e9ee171b79252aa8728e7f1f36ee60fb85ec10cd90e2862"
+  "source_hash": "91dc44ac08831fc1162e3fe6ccb54bf4026a8dbcebb9dfcdc7fcbfc42c719f4b"
 }
