@@ -1,6 +1,6 @@
 # Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)
 
-The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+The original upstream files are not part of this copy; they are available from the figshare collection cited in Source.
 
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41597--023--02603--3-blue)](https://doi.org/10.1038/s41597-023-02603-3)
 
@@ -87,16 +87,16 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 - Raw.zip is a second copy of the same recordings and was not converted; one raw file (Expert-Novice R9, FLSa, 50 Hz) has no counterpart in the authors' BIDS release and is not included.
 - Session labels keep the source phase/condition codes without the underscore (e.g. 2S = sham, 2T = tRNS in the short-term tES crossover; 12Transfer, RetentionTransfer).
 
-## Source data, code and quality checks (version 1.0.3)
+## Code and quality checks
 
-- sourcedata/figshare_6429713/: companion documentation, quality-analysis script (with hardcoded local user path replaced by a relative path), and provenance manifests (MANIFEST.tsv, EXCLUDED.tsv); the two redundant 3.2 GB original archives (bids compliant.zip and Raw.zip) have been omitted because they carried unredacted acquisition dates and exceeded scanner archive limits. All 469 BIDS SNIRF recordings preserve raw optical intensity values under sub-*/**/nirs/ (with MeasurementDate set to unknown), and the original archives remain at https://doi.org/10.6084/m9.figshare.c.6429713.v1.
-- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
+- The original archives (bids compliant.zip and Raw.zip), the authors' documentation and their analysis script are not included; they remain at https://doi.org/10.6084/m9.figshare.c.6429713.v1. All 469 BIDS SNIRF recordings keep the raw optical intensity values, with MeasurementDate set to unknown.
+- code/: the conversion code and inputs used for this copy, run.sh with the conversion command, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
 
 ## Reproducing the corrected copy
 
-- code/conversion/run.sh uses the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb and conversion inputs (sourcedata/conversion_inputs/{census_row.json,plan_row.json}) against the pinned upstream release https://doi.org/10.6084/m9.figshare.c.6429713.v1 (subject-code crosswalk tables, oversized census measurement dumps, and redundant shadow overlay copies are omitted from the public BIDS repository).
+- code/conversion/run.sh records the conversion command (converter snapshot 2f8dfbcdfb) for the pinned upstream release https://doi.org/10.6084/m9.figshare.c.6429713.v1. It needs the upstream files (SOURCE_DIR) and two conversion input files, census_row.json and plan_row.json (INPUTS_DIR), which are not included in this copy.
 
 ## Quality-control derivatives
 
@@ -114,13 +114,8 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 - Disagrees (3): device.sampling_rate_hz: deposit 7.8125 (7.81 Hz), 20, 25, 50, data descriptor Expert-Novice, Learning Curve: 20; tES studies: 7.8125 (7.81 Hz); placement.n_detectors: deposit 27, 23, 24, data descriptor tES studies: 19; placement.n_channels: deposit 33, 32, 36, data descriptor Expert-Novice, Learning Curve: 25; tES studies: 28. The data were kept; see Known issues.
 - Ethics (data descriptor): "The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies." (doi:10.1038/s41597-023-02603-3, page 2, paragraph 7); consent: "Written consent was obtained from each subject before start ing the study.".
 
-## Identifier-screen note (added 2026-11-26)
-
-The hardcoded Windows user path previously present in sourcedata/figshare_6429713/22101932/DataQualityAnalysis.m has been replaced with a relative path (`./Curated_Data/Long-Term_tES`).
-
 ## Directory layout
 - `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `task-ExpNovPatternCutting_events.json`, `task-LearningCurvePatternCutting_events.json`, `task-LongTermtESPatternCutting_events.json`, `task-ShortTermtESPatternCutting_events.json`: BIDS root metadata and official CC-BY-4.0 license text.
 - `sub-*/`: 60 subject directories containing 469 SNIRF fNIRS recordings across 4 surgical training tasks (`ExpNovPatternCutting`, `LearningCurvePatternCutting`, `LongTermtESPatternCutting`, `ShortTermtESPatternCutting`) with per-file `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.
-- `sourcedata/`: upstream Figshare collection manifests (`MANIFEST.tsv`, `EXCLUDED.tsv`), `DataQualityAnalysis.m`, provenance notes (`sourcedata/README`, `sourcedata/LICENCE-source.txt`), and conversion input summaries.
 - `code/`: BIDS-NIRS conversion, QC, and paper-match scripts/reports.
 - `derivatives/neuralreport/` and `derivatives/fnirs-montage/`: automated signal-quality report and optode montage coordinates.

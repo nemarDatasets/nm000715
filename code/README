@@ -1,8 +1,8 @@
 # code/ of this NEMAR deposit
 
 - conversion/scripts/: the fnirs_bids converter exactly as it was at commit f39c2bb7ec (the commit that wrote this tree; GeneratedBy in dataset_description.json), with this dataset's config (conversion/scripts/fnirs_bids/configs/figshare_collection_6429713.json when one was used).
-- conversion/inputs/: the census/plan records the converter reads for this dataset (file list, formats, metadata).
-- conversion/run.sh: re-runs the conversion from sourcedata/figshare_6429713/ into a new directory (python + requirements.txt).
+- conversion/inputs/: a note on the conversion input files, which are not included in this copy.
+- conversion/run.sh: re-runs the conversion from the downloaded upstream files (SOURCE_DIR) into a new directory (python + requirements.txt).
 - pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.
 - review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.
 - qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv; diagnostic plots omitted); see qc/README.
@@ -12,4 +12,4 @@
 ## Corrected-copy reproduction
 
 - conversion/scripts is the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb (actual converter that wrote the scientific data: 78e2aefcba; GeneratedBy is kept unchanged), with the portable dataset config and facts where used.
-- run.sh reads original data and conversion inputs from sourcedata/; the source-code map is there only. The explicit metadata overlay preserves subsequent paper-match and modality metadata.
+- run.sh reads the upstream files from SOURCE_DIR and the conversion inputs from INPUTS_DIR; neither is included in this copy. The explicit metadata overlay preserves subsequent paper-match and modality metadata.
