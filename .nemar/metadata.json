@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)",
-  "description": "The Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) contains functional near-infrared spectroscopy (fNIRS) recordings collected during simulated laparoscopic surgical training tasks. It comprises 60 participants and 469 SNIRF recordings across four studies: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES, all using pattern cutting tasks. This copy is a BIDS-NIRS conversion of the public figshare release that preserves raw continuous-wave optical intensity.",
-  "methods_description": "Continuous-wave fNIRS was recorded during pattern-cutting tasks in a simulated laparoscopic setting. The Expert-Novice and Learning Curve studies used 690/830 nm wavelengths, and the transcranial electrical stimulation (tES) studies used 760/850 nm. Sampling rates were 7.8125, 20, 25 or 50 Hz, with 64-72 channels per recording. The original SNIRF files were converted to BIDS-NIRS without filtering or resampling.",
+  "description": "ASTaUND is a labeled functional near-infrared spectroscopy (fNIRS) dataset recorded during simulated laparoscopic surgical training tasks, specifically pattern cutting. It includes 60 participants across four studies: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES. This copy converts 469 SNIRF recordings to BIDS-NIRS and preserves the raw continuous-wave optical intensity.",
+  "methods_description": "fNIRS continuous-wave recordings were collected during simulated laparoscopic pattern-cutting tasks, at 690/830 nm in the Expert-Novice and Learning Curve studies and at 760/850 nm in the tES studies. Sampling rates were 7.8125, 20, 25 and 50 Hz. The tES studies applied sham, tDCS or tRNS stimulation. The SNIRF files were converted to BIDS-NIRS without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -35,10 +35,10 @@
       "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
-      "term": "laparoscopic surgery"
+      "term": "laparoscopic surgery training"
     },
     {
-      "term": "surgical skill training"
+      "term": "surgical skill assessment"
     },
     {
       "term": "transcranial electrical stimulation"
@@ -90,7 +90,7 @@
     "nirs"
   ],
   "sizes": [
-    "15.89 GB (1340 files)"
+    "15.89 GB (1339 files)"
   ],
   "formats": [
     ".html",
@@ -103,5 +103,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "d73521a28eb9792dfaf985ef840946ab88ab2874f2bf5677d2a8d9cf0cc1c158"
+  "source_hash": "0ead04d9463c3146f188b3a8ea29a0e9d420e65e50040ba19c959d3cb743e2e8"
 }
