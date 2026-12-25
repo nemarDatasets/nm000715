@@ -1,3 +1,7 @@
+1.0.24	2026-12-25
+	- Replaced contact details and references to other records in code/ with placeholders.
+	- Kept a single version field in dataset_description.json; no recording, channel or event file changed.
+
 1.0.23	2026-12-20
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
 	- Added official NEMAR CC-BY-4.0 LICENSE, scrubbed cluster paths and internal tags in code/ and sourcedata/ in place (zero deletions), and documented 65/67/73 total channels (64/66/72 optical) at 7.8125 (7.81), 20, 25, 50 Hz and complete Directory layout in README.md.

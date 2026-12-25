@@ -4,7 +4,7 @@ The converter snapshot and config are bundled under code/conversion/scripts; the
 map is sourcedata/participant_codes.tsv. A configured pin reads that map (not a campaign path). Inputs holding source file
 paths are under sourcedata/conversion_inputs/; the code/ inputs are retained for documentation. The archives are
 prefetched in one pass, the converter runs, and metadata curated after conversion (paper matches etc., whose values are
-not signal samples) is overlaid from code/conversion/metadata_overlay/. For nm000805 the authors' EEG is re-converted
+not signal samples) is overlaid from code/conversion/metadata_overlay/. For other-record the authors' EEG is re-converted
 by the already deposited modal1108 code; it is not read from the existing converted EEG. No input is modified.
 """
 import argparse
@@ -72,7 +72,7 @@ if a.config and os.path.exists(a.config):
 rc = C.main(argv)
 if rc:
     sys.exit(rc)
-# The deposited EEG complement (nm000805): run the original modal1108 converter on the two source zips. Its context
+# The deposited EEG complement (other-record): run the original modal1108 converter on the two source zips. Its context
 # is supplied from the freshly reproduced NIRS, not from a campaign repository or the existing EEG.
 if a.id == 'figshare_1619640' and os.path.isdir(os.path.join(ROOT, 'code', 'modalities', 'scripts', 'fnirs_modal')):
     sys.path.insert(0, os.path.join(ROOT, 'code', 'modalities', 'scripts'))
@@ -92,7 +92,7 @@ if a.id == 'figshare_1619640' and os.path.isdir(os.path.join(ROOT, 'code', 'moda
     class Ctx:
         pass
     ctx = Ctx()
-    ctx.work_id, ctx.nm = a.id, 'nm000805'
+    ctx.work_id, ctx.nm = a.id, 'other-record'
     ctx.W = a.work
     os.makedirs(os.path.join(ctx.W, 'conv'), exist_ok=True)
     with open(os.path.join(ctx.W, 'conv', 'forbidden_tokens.txt'), 'w') as f:
@@ -102,7 +102,7 @@ if a.id == 'figshare_1619640' and os.path.isdir(os.path.join(ROOT, 'code', 'moda
     ctx.addon = os.path.join(a.work, 'eeg_report')
     ctx.rev = 'portable reproduction'
     ctx.submap, ctx.runs = m, runs
-    ctx.report = {'work_id': a.id, 'nm': 'nm000805', 'items': [], 'skipped': []}
+    ctx.report = {'work_id': a.id, 'nm': 'other-record', 'items': [], 'skipped': []}
     ctx.policy, _ = anon.deposit_date_policy(a.out)
     os.makedirs(ctx.scratch, exist_ok=True)
     os.makedirs(ctx.addon, exist_ok=True)
