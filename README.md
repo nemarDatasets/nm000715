@@ -1,5 +1,7 @@
 # Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 [![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41597--023--02603--3-blue)](https://doi.org/10.1038/s41597-023-02603-3)
 
 NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
