@@ -1,4 +1,6 @@
 1.0.26	2026-12-26
+  - Marked 42 channel rows without usable signal in 13 recordings as bad, with the reason in the channel tables.
+  - README: described these channels and the 709 invalid values in sub-R10, which come from the source. No recording or event file changed.
   - Rebuilt all 469 SNIRF files with unknown measurement dates and times, preserving signal and timing arrays.
   - Added instrument manufacturers and models to NIRS sidecars and regenerated NeuralReport.
   - Reconciled the release history, collection DOI, study counts, event totals, sampling rates and conversion notes with Figshare collection 10.6084/m9.figshare.c.6429713.v1.

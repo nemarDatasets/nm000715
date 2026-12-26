@@ -36,6 +36,11 @@ The montage covers prefrontal, supplementary motor and primary motor areas relat
 
 The conversion preserves the original samples without filtering, cropping, scaling or resampling. SNIRF SubjectID matches the participant label without its BIDS prefix. MeasurementDate and MeasurementTime are set to unknown. The files were rebuilt without changing signal samples, time vectors, optode positions, stimuli or auxiliary data.
 
+## Channel quality
+
+- **Channels without usable signal**: we compared the median intensity of each channel with the median channel of the same recording. In 42 channel rows of 13 recordings it is below 0.1%. These rows are marked `bad`, with the reason in the channel tables. They are always both wavelengths of a pair: S4_D8 and S5_D8 in eight long-term stimulation recordings (`sub-ShamL11` ses-8, `sub-ShamL18` ses-8, `sub-tDCSL14` ses-8, `sub-tDCSL15` ses-8, `sub-tDCSL19` ses-4, `sub-tRNSL10` ses-12Transfer, `sub-tRNSL13` ses-7 and `sub-tRNSL17` ses-8), S3_D4 in `sub-ShamL18` ses-5, S1_D1 in `sub-tDCSL7` ses-1, and S2_D2 in three recordings of `sub-tESsubS3` (ses-0PT, ses-1BS1 and ses-2T). Other channels may still be weak.
+- **Invalid values**: `sub-R10` contains 709 invalid values (708 infinite, one undefined) in six channels, all within the last 22 seconds. They are already in the source file and were kept. Exclude them before filtering.
+
 ## Events
 
 The 468 events.tsv files contain 6,861 markers. The source README defines 1 as the start of a cutting trial and 2 as the end. Onsets are relative to the first sample. Marker durations are not trial lengths. Some markers were estimated or missing upstream, so the 3,657 starts and 3,204 ends cannot all be paired. One learning curve retention recording lacks markers. The tables omit 315 duplicate rows and 14 empty stimulus placeholders while the SNIRF files retain the source stimulus groups.
