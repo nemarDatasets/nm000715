@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)",
-  "description": "ASTaUND is a labeled functional near-infrared spectroscopy (fNIRS) dataset recorded during simulated laparoscopic surgical training tasks, specifically pattern cutting. It includes 60 participants across four studies: Expert-Novice, Learning Curve, Long-Term tES and Short-Term tES. This copy converts 469 SNIRF recordings to BIDS-NIRS and preserves the raw continuous-wave optical intensity.",
-  "methods_description": "fNIRS continuous-wave recordings were collected during simulated laparoscopic pattern-cutting tasks, at 690/830 nm in the Expert-Novice and Learning Curve studies and at 760/850 nm in the tES studies. Sampling rates were 7.8125, 20, 25 and 50 Hz. The tES studies applied sham, tDCS or tRNS stimulation. The SNIRF files were converted to BIDS-NIRS without filtering or resampling.",
+  "description": "The Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND) contains functional near-infrared spectroscopy (fNIRS) recordings from 60 healthy participants performing simulated laparoscopic surgical training tasks (pattern cutting). It spans four studies: Expert-Novice, Learning Curve, and long-term and short-term transcranial electrical stimulation (tES) studies. This copy is a BIDS-NIRS conversion in SNIRF format of 469 recordings, preserving raw continuous-wave optical intensity.",
+  "methods_description": "fNIRS continuous-wave recordings were acquired during simulated laparoscopic pattern-cutting tasks. Expert-Novice and Learning Curve studies used 690/830 nm wavelengths. The tES studies used 760/850 nm wavelengths, with sham, tDCS, or tRNS conditions. Sampling rates were 7.8125, 20, 25, and 50 Hz. Source SNIRF files were converted to BIDS-NIRS without filtering or resampling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -35,7 +35,7 @@
       "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
-      "term": "laparoscopic surgery training"
+      "term": "laparoscopic surgery"
     },
     {
       "term": "surgical skill assessment"
@@ -103,5 +103,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "0ead04d9463c3146f188b3a8ea29a0e9d420e65e50040ba19c959d3cb743e2e8"
+  "source_hash": "f316f4b9774608ab355caa68258b8044dd307bc43b53e8d90642a242d08ed048"
 }
