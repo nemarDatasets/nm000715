@@ -1,6 +1,6 @@
 {
   "participant_id": {
-    "Description": "BIDS participant label. It keeps the participant code published in the source release; the twelve Short-Term_tES participants carry the prefix tESsub so that they stay distinct from Learning_Curve participants with the same number."
+    "Description": "Unique BIDS label within the collection. Study-specific prefixes distinguish otherwise overlapping codes."
   },
   "group": {
     "Description": "Study of the source release the participant belongs to",

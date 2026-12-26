@@ -1,121 +1,55 @@
 # Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)
 
-The original upstream files are not part of this copy; they are available from the figshare collection cited in Source.
-
-[![Paper DOI](https://img.shields.io/badge/Paper%20DOI-10.1038%2Fs41597--023--02603--3-blue)](https://doi.org/10.1038/s41597-023-02603-3)
-
-NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
-
-## Original description (repository metadata, shortened)
-
-Labeled Datasets using functional near infrared spectroscopic recordings on a simulated laparoscopic training
-
-
-## Citation and contact
-
-Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuoto, Lora, Hackett, Matthew, Norfleet, Jack, Schwaitzberg, Steven, De, Suvranu, Intes, Xavier. "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)". https://doi.org/10.6084/m9.figshare.c.6429713.v1 (Version 1). This deposit is a BIDS-NIRS conversion of that release preserving raw continuous-wave optical intensity sample values.
+This BIDS-NIRS conversion contains 469 raw continuous-wave fNIRS recordings from 60 participants in four studies of laparoscopic pattern cutting. Participants cut marked gauze using laparoscopic tools while watching a monitor. The recordings total 141.2783 hours.
 
 ## Source
 
-- Repository: figshare (figshare_collection:6429713)
-- Dataset DOI: https://doi.org/10.6084/m9.figshare.c.6429713.v1 (Version 1)
-- URL: https://springernature.figshare.com/collections/Assessment_of_Surgical_TAsks_Using_Neuroimaging_Dataset_ASTaUND_/6429713/1
-- Creators (repository metadata): Kamat, Anil; Eastmond, Condell; Gao, Yuanyuan; Nemani, Arun; Yanik, Erim; Cavuoto, Lora; Hackett, Matthew; Norfleet, Jack; Schwaitzberg, Steven; De, Suvranu; Intes, Xavier
-- Publication year: 2023
-- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
-- Associated paper: doi:10.1038/s41597-023-02603-3 (Assessment of Surgical Tasks Using Neuroimaging Dataset (ASTaUND)) [paper link (confirmed, repo;reverse;title)]
+Kamat, Anil; Eastmond, Condell; Gao, Yuanyuan; Nemani, Arun; Yanik, Erim; Cavuoto, Lora; Hackett, Matthew; Norfleet, Jack; Schwaitzberg, Steven; De, Suvranu; Intes, Xavier (2023). Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND). Figshare collection, version 1.
 
+- Dataset DOI https://doi.org/10.6084/m9.figshare.c.6429713.v1
+- Collection URL https://springernature.figshare.com/collections/Assessment_of_Surgical_TAsks_Using_Neuroimaging_Dataset_ASTaUND_/6429713/1
+- [Data descriptor](https://doi.org/10.1038/s41597-023-02603-3) in Scientific Data. Please cite both the collection and the paper.
+- The collection and this conversion use CC-BY-4.0 (see LICENSE). Figshare marks each of the four component items CC0.
 
-## Licence and ethics status (2026-12-11)
+## Scope and task labels
 
-- Licence recorded for this deposit: CC-BY-4.0 (the DataCite record for Figshare collection 10.6084/m9.figshare.c.6429713.v1 declares CC-BY-4.0, and all four component Figshare items 10.6084/m9.figshare.23643138.v1, 23643336.v1, 22101932.v1, and 22096859.v1 declare CC0-1.0; compatible with CC-BY-4.0).
-- Ethics approvals recorded in dataset_description.json: The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies.
+The conversion includes all 469 SNIRF files from [bids compliant.zip](https://doi.org/10.6084/m9.figshare.23643138.v1). The separate [Raw.zip](https://doi.org/10.6084/m9.figshare.23643336.v1) overlaps this archive and was excluded to avoid duplicate recordings. The original archives, 28 CSV files, four workbooks, the [MATLAB analysis script](https://doi.org/10.6084/m9.figshare.22101932.v1) and the [source README](https://doi.org/10.6084/m9.figshare.22096859.v1) remain upstream. Demographic tables were not merged. The group column in participants.tsv identifies each study.
 
+| Task label | Study | Participants | Recordings | Recorded Hz | Optical channels |
+|---|---|---:|---:|---|---:|
+| ExpNovPatternCutting | Expert vs. novice | 14 | 14 | 25 (13 files), 50 (1 file) | 66 |
+| LearningCurvePatternCutting | Learning curve | 13 | 120 | 20 | 64 |
+| ShortTermtESPatternCutting | Short-term transcranial electrical stimulation | 12 | 61 | 7.8125 | 72 |
+| LongTermtESPatternCutting | Long-term transcranial electrical stimulation | 21 | 274 | 7.8125 | 72 |
 
-## At a glance
+The source README counts 15 expert/novice recordings. One split segment (FLSa, 50 Hz) exists only in Raw.zip. The same README counts 60 short-term sessions and notes that one session was split. The BIDS archive contains both parts, labelled 1BS1a and 1BS1b, giving 61 files.
 
-- 60 participant(s); 469 SNIRF recording(s); task(s): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting; 64, 66, and 72 channels per recording; sampling 7.8125 (7.81 Hz), 20, 25, and 50 Hz (raw continuous-wave optical intensity preserved; details in Conversion below).
+The 455 session directories use 29 distinct labels. Expert/novice recordings have no session directory. Session labels retain the source training day or phase with underscores removed. For short-term stimulation, 0PT denotes pretest, 1BS1 and 3BS2 precede stimulation, 2S and 4S follow sham, and 2T and 4T follow transcranial random noise stimulation. The order was counterbalanced.
 
-## Contents of this copy
+## Acquisition and conversion
 
-- Recordings converted: 469 of 469 selected (snirf files in the release); subjects: 60; total duration: 141.278 h.
-- fNIRS recording files found by the census, by format: {'snirf': 469}. Only the snirf files were converted.
-- Other files in the release, not converted (file type: count, from the census inventory): {'csv': 28, 'xlsx': 4, 'm': 1}. They stay available from the source repository.
-- Tasks (BIDS task labels): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting.
-- Wavelengths (nm): 690 and 830 in 134 recordings (Expert-Novice and Learning_Curve); 760 and 850 in 335 recordings (Long-Term_tES and Short-Term_tES).
-- Signal type: raw CW light intensity (SNIRF dataType 1). channels.tsv type (NIRSCWAMPLITUDE) and units (n/a) come from the SNIRF dataType, because the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown', which BIDS does not allow; the status column is the one stated by the source channels.tsv.
+The expert/novice and learning curve studies used TechEn CW6 instruments at 690 and 830 nm. The source README gives 20 Hz for both studies. The expert/novice time vectors instead give the rates in the table. Both stimulation studies used NIRx NIRScout instruments at 760 and 850 nm and 7.8125 Hz (7.81 Hz rounded). The SNIRF time unit is marked unknown. Rates and event times interpret the time vectors in seconds.
 
-## Participants
+Each source–detector pair contributes two wavelengths. The first two studies have 25 long pairs plus eight or seven short pairs respectively. Both stimulation studies have 28 long and eight short pairs. Detector counts include short-separation detectors. Each recording also contains one auxiliary signal, bringing total channel counts to 65, 67 or 73. The channels tables describe the optical measurements as NIRSCWAMPLITUDE with units n/a because the source does not specify physical intensity units.
 
-- participants.tsv lists the 60 converted subjects. The group column gives the study each participant belongs to.
-- The release holds four studies (column group): Expert-Novice, Learning_Curve (FLS-trained S and control C), Long-Term_tES (Sham/tDCS/tRNS in the label), Short-Term_tES (crossover sham/tRNS, labels tESsubS*).
-- Wavelengths differ by study (from the SNIRF probe): Expert-Novice and Learning_Curve 690/830 nm, tES studies 760/850 nm.
-- Demographic tables (EN-LC_Demographics.xlsx, tES_Demography_Long_tDCS_tRNS_Sham.csv) are in the source release and were not merged.
-- Census value, population: Healthy (source: paper (gold)).
+The montage covers prefrontal, supplementary motor and primary motor areas relative to the 10–5 system. The coordinate frame is unspecified. The stimulation studies use centimetres for the stored coordinates. This gives a median source–detector separation of 26.2 mm and a maximum span of 159 mm, consistent with head dimensions. The source unit tag of mm would give 2.62 mm and 15.9 mm. The other studies use planar coordinates in mm.
 
-## Conversion
-
-- SNIRF files were copied object by object (signals, time, probe, stimuli and auxiliary groups unchanged, except the SNIRF-layout fixes listed below). /nirs/metaDataTags was rewritten: SubjectID set to the BIDS label, MeasurementDate set to unknown (no acquisition date retained in SNIRF headers), and tags outside a technical allow-list (units, manufacturer, model, software version, measurement time of day) dropped.
-- In 335 files metaDataTags LengthUnit is written as cm: the source states another unit for positions whose values fit only this one (see Known issues for the test); position values unchanged.
-- Subject labels: upstream participant identifiers across the four sub-studies are preserved directly, with Short-Term_tES sub-S1..sub-S12 disambiguated as sub-tESsubS1..sub-tESsubS12 so they remain distinct from Learning_Curve sub-S1..sub-S8 across all 60 participants; no separate subject-code crosswalk table is distributed in the public tree.
-- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
-- 469 of 469 converted files open with mne.io.read_raw_snirf (MNE-Python).
-
-## Known issues
-
-- Optode position unit of the two tES studies (Long-Term_tES and Short-Term_tES, 335 runs): their source SNIRF files state LengthUnit mm, but the probe positions are centimetres (read as mm: median source-detector distance 2.62 mm, largest optode span 15.9 mm; read as cm: 26.2 mm and 159 mm). This copy keeps the values and writes LengthUnit cm in these SNIRF files and NIRSCoordinateUnits cm in their coordsystem.json (from version 1.0.4; earlier versions said mm). The Expert-Novice and Learning_Curve files store a flat 2-D layout in mm and are unchanged.
-- Paper/report check, device.sampling_rate_hz: the data descriptor states Expert-Novice, Learning Curve: 20; tES studies: 7.8125 (7.81 Hz) (doi:10.6084/m9.figshare.c.6429713, attached document 22096859/README.md > README.md, paragraph 15); the deposited data show 7.8125 (7.81 Hz), 20, 25, 50 (match note: Paper reports20Hz for Expert-Novice/LearningCurve and7.8125 (7.81 Hz)Hz for tES. Actual14Expert-Novicefiles are13at25Hz+1at50Hz;120LearningCurve20Hz;335tES7.8125 (7.81 Hz)Hz. Keep actual per-recording file rates.). The data were kept as released (raw data are the reference).
-- Paper/report check, placement.n_detectors: the data descriptor states tES studies: 19 (doi:10.1038/s41597-023-02603-3, page 2, paragraph 10); the deposited data show 27, 23, 24 (match note: Paper19 tESdetectors excludes8shortdetectors;files27includeall. TechEnfile23/24alsoinclude7/8shortdetectors;scope distinction,do not replace file counts.). The data were kept as released (raw data are the reference).
-- Paper/report check, placement.n_channels: the data descriptor states Expert-Novice, Learning Curve: 25; tES studies: 28 (doi:10.6084/m9.figshare.c.6429713, attached document 22096859/README.md > README.md, paragraph 15); the deposited data show 33, 32, 36 (match note: Paper25/28 are longpairs. File32LearningCurve=25long+7short;36tES=28long+8short;33ExpertNovice=25long+8short. Difference is scope,totalpairvs longpair,not missingchannels.). The data were kept as released (raw data are the reference).
-- Time unit: the SNIRF files of all 469 recordings declare the time unit 'unknown'. For 455 of them, a documented sampling rate of 7.8125 (7.81 Hz) or 20 Hz is consistent with seconds only. For the other 14, read as seconds, the time axes give a sampling rate of 25 Hz (13 recordings) or 50 Hz (1 recording), while the sampling rate documented for them, 20 Hz, is consistent with neither seconds nor milliseconds; no evidence supports milliseconds, and the time axes can be read as seconds. Signal data were not changed.
-
-## Optode positions
-
-- Positions stored in the source files were kept as they are (dimensions seen: [2, 3]). The coordinate frame is not stated in the files, so coordsystem.json says Other.
-- Census position class: (b) 3D positions, subject/unstated frame.
+The conversion preserves the original samples without filtering, cropping, scaling or resampling. SNIRF SubjectID matches the participant label without its BIDS prefix. MeasurementDate and MeasurementTime are set to unknown. The files were rebuilt without changing signal samples, time vectors, optode positions, stimuli or auxiliary data.
 
 ## Events
 
-- 6861 events over all runs, 468 events.tsv files for the 468 runs with events; trial_type is the stimulus name in the source file.
-- 315 stimulus rows repeat another row exactly (the source files carry duplicate stim groups, as Homer3 exports do); each event is listed once in events.tsv. The SNIRF files keep the source stim groups.
-- 14 placeholder stimulus entries (a condition with no trials stored as a single 0) are not events and are not listed.
-- trial_type 1 and 2 are the two stimulus codes stored in the source SNIRF files; their meaning is described in the associated paper. One recording (Learning_Curve S5, Retention) has no stimulus in the source.
-- Condition labels found by the census (in the release files; not necessarily in events.tsv): 1; 2.
+The 468 events.tsv files contain 6,861 markers. The source README defines 1 as the start of a cutting trial and 2 as the end. Onsets are relative to the first sample. Marker durations are not trial lengths. Some markers were estimated or missing upstream, so the 3,657 starts and 3,204 ends cannot all be paired. One learning curve retention recording lacks markers. The tables omit 315 duplicate rows and 14 empty stimulus placeholders while the SNIRF files retain the source stimulus groups.
 
-## Known gaps
+## Ethics
 
-- Raw.zip is a second copy of the same recordings and was not converted; one raw file (Expert-Novice R9, FLSa, 50 Hz) has no counterpart in the authors' BIDS release and is not included.
-- Session labels keep the source phase/condition codes without the underscore (e.g. 2S = sham, 2T = tRNS in the short-term tES crossover; 12Transfer, RetentionTransfer).
+Kamat et al. report in the [Methods](https://doi.org/10.1038/s41597-023-02603-3) section of the data descriptor.
 
-## Code and quality checks
-
-- The original archives (bids compliant.zip and Raw.zip), the authors' documentation and their analysis script are not included; they remain at https://doi.org/10.6084/m9.figshare.c.6429713.v1. All 469 BIDS SNIRF recordings keep the raw optical intensity values, with MeasurementDate set to unknown.
-- code/: the conversion code and inputs used for this copy, run.sh with the conversion command, review and gate reports.
-- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
-- code/qc/: unit check OK; channel layout VARIES, 136 outlier recordings.
-
-## Reproducing the corrected copy
-
-- code/conversion/run.sh records the conversion command (converter snapshot 2f8dfbcdfb) for the pinned upstream release https://doi.org/10.6084/m9.figshare.c.6429713.v1. It needs the upstream files (SOURCE_DIR) and two conversion input files, census_row.json and plan_row.json (INPUTS_DIR), which are not included in this copy.
-
-## Quality-control derivatives
-
-- `derivatives/neuralreport/` contains the 4-file automated BIDS quality-control summary (`dataset_description.json`, `README.md`, `summary.json`, and `report.html`) generated during NEMAR curation under the CC-BY-4.0 licence; it is not part of the upstream Figshare collection.
-- `derivatives/fnirs-montage/` records paper-reported channel coordinates (tier T7p).
-
-## Paper and verification
-
-- Data descriptor: Anil Kamat (first author) (2023). Assessment of Surgical Tasks Using Neuroimaging Dataset (ASTaUND). Scientific Data. https://doi.org/10.1038/s41597-023-02603-3
-- Association with this dataset: confirmed (data statement: data descriptor of this figshare collection (same title) / deposit ReferencesAndLinks https://doi.org/10.6084/m9.figshare.c.6429713 and doi 10.1 ...; N: 14 + 13 + 12 + 21 = 60 participants in four studies / deposit Current exact main: 60 subjects; nirs469; task: FLS pattern cutting task / deposit Current tasks {"LongTermtESPatternCutting": 274, "LearningCurvePatternCutting": 120, "ShortTermtESPatternCutting": 61, ...; device: TechEn CW6 690/830 nm 20 Hz (25 long + 8 short) and NIRx NIRScout 760/850 nm 7.8125 (7.81 Hz) Hz (28 long + 8 short) / deposit Current NIRS metadata: {"Manufactur ...; authors: Kamat A, ..., Intes X (Scientific Data) / deposit same authors).
-- Checked against this deposit at commit 4da76ba0503e (match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).
-- Agrees (3): device.wavelengths_nm (Expert-Novice, Learning Curve: 690, 830; tES studies: 760, 8 ...); placement.n_sources (8); participants.n (60).
-- Filled in from the data descriptor (2): NIRSPlacementScheme = montage relative to the 10-5 system, over prefrontal cortex, supplementary motor area, primary motor cortex (see README) in *_nirs.json (469 files) (doi:10.1038/s41597-023-02603-3, page 2, paragraph 9; rule: descriptive); EthicsApprovals = The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts Genera ... in dataset_description.json (doi:10.1038/s41597-023-02603-3, page 2, paragraph 7).
-- Stated by the data descriptor, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (11): device.make (Expert-Novice, Learning Curve: TechEn; tES studies: NIRx); device.model (Expert-Novice, Learning Curve: CW6; tES studies: NIRScout); device.short_separation (yes); device.n_short (8); device.short_distance_mm (8); placement.sd_distance_mm (30-40, 8); placement.holder (fNIRS recording cap); placement.regions (prefrontal cortex, supplementary motor area, primary motor cortex); participants.age_mean (Expert-Novice novices: 31.33; Expert-Novice experts: 35.1; Learning Curve: 26.1; ...); participants.age_unit (years); participants.population (adults).
-- Disagrees (3): device.sampling_rate_hz: deposit 7.8125 (7.81 Hz), 20, 25, 50, data descriptor Expert-Novice, Learning Curve: 20; tES studies: 7.8125 (7.81 Hz); placement.n_detectors: deposit 27, 23, 24, data descriptor tES studies: 19; placement.n_channels: deposit 33, 32, 36, data descriptor Expert-Novice, Learning Curve: 25; tES studies: 28. The data were kept; see Known issues.
-- Ethics (data descriptor): "The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies." (doi:10.1038/s41597-023-02603-3, page 2, paragraph 7); consent: "Written consent was obtained from each subject before start ing the study.".
+> The Institutional Review Boards of the University at Buffalo, Rensselaer Polytechnic Institute, and Massachusetts General Hospital (MGH) approved the studies. Written consent was obtained from each subject before starting the study.
 
 ## Directory layout
-- `dataset_description.json`, `README.md`, `CHANGES`, `LICENSE`, `participants.tsv`, `participants.json`, `task-ExpNovPatternCutting_events.json`, `task-LearningCurvePatternCutting_events.json`, `task-LongTermtESPatternCutting_events.json`, `task-ShortTermtESPatternCutting_events.json`: BIDS root metadata and official CC-BY-4.0 license text.
-- `sub-*/`: 60 subject directories containing 469 SNIRF fNIRS recordings across 4 surgical training tasks (`ExpNovPatternCutting`, `LearningCurvePatternCutting`, `LongTermtESPatternCutting`, `ShortTermtESPatternCutting`) with per-file `*_nirs.json`, `*_channels.tsv`, `*_events.tsv`, `*_optodes.tsv`, and `*_coordsystem.json`.
-- `code/`: BIDS-NIRS conversion, QC, and paper-match scripts/reports.
-- `derivatives/neuralreport/` and `derivatives/fnirs-montage/`: automated signal-quality report and optode montage coordinates.
+
+- Root metadata include dataset_description.json, participants.tsv, participants.json, task event dictionaries, CHANGES and LICENSE.
+- Each sub-*/ tree contains SNIRF data, NIRS acquisition sidecars, channels, optodes, coordinate metadata and event tables where markers exist.
+- code/ contains historical conversion, processing and quality-control scripts and reports. The conversion snapshot needs external source archives, census and plan inputs and label information that are excluded here. It does not reproduce subsequent header and metadata edits.
+- derivatives/fnirs-montage/ documents paper-reported channel coordinates for the expert/novice and learning curve montages.
+- derivatives/neuralreport/ contains the automated quality summary, including report.html and summary.json.

@@ -10,5 +10,7 @@
   "GYROChannelCount": 0,
   "MAGNChannelCount": 0,
   "MISCChannelCount": 1,
-  "NIRSPlacementScheme": "montage relative to the 10-5 system, over prefrontal cortex, supplementary motor area, primary motor cortex (see README)"
+  "NIRSPlacementScheme": "montage relative to the 10-5 system, over prefrontal cortex, supplementary motor area, primary motor cortex (see README)",
+  "Manufacturer": "TechEn",
+  "ManufacturersModelName": "CW6"
 }

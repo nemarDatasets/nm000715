@@ -1,15 +1,5 @@
-# code/ of this NEMAR deposit
+# ASTaUND conversion and quality checks
 
-- conversion/scripts/: the fnirs_bids converter exactly as it was at commit f39c2bb7ec (the commit that wrote this tree; GeneratedBy in dataset_description.json), with this dataset's config (conversion/scripts/fnirs_bids/configs/figshare_collection_6429713.json when one was used).
-- conversion/inputs/: a note on the conversion input files, which are not included in this copy.
-- conversion/run.sh: re-runs the conversion from the downloaded upstream files (SOURCE_DIR) into a new directory (python + requirements.txt).
-- pipeline/: gate, load-check, deposit, QC and enrich scripts used by the campaign.
-- review/: the code review of this conversion, its fix verification, gate report, load check and deposit verification.
-- qc/: unit check (units.json) and channel-distribution check (channels.json, recordings.tsv; diagnostic plots omitted); see qc/README.
-- processing/: config.py (MNE-BIDS-Pipeline-style settings) + fnirs_pipeline.py: one-command processing into derivatives/.
-- summary.json: conversion summary written by the converter.
+The conversion scripts are a historical snapshot. The original converter revision in dataset_description.json is 78e2aefcba. The reproduction command in conversion/run.sh targets revision 2f8dfbcdfb and requires external source files, census and plan inputs, and the original label information. Those inputs and the metadata overlay are excluded. The scripts alone cannot reproduce the current release.
 
-## Corrected-copy reproduction
-
-- conversion/scripts is the fnirs-fix-1108 reproduction snapshot 2f8dfbcdfb (actual converter that wrote the scientific data: 78e2aefcba; GeneratedBy is kept unchanged), with the portable dataset config and facts where used.
-- run.sh reads the upstream files from SOURCE_DIR and the conversion inputs from INPUTS_DIR; neither is included in this copy. The explicit metadata overlay preserves subsequent paper-match and modality metadata.
+The processing directory contains the fNIRS pipeline and configuration. The pipeline directory contains earlier conversion and quality checks. The qc and review directories record earlier findings. See the root README for the current inventory and the changes to the SNIRF headers.
