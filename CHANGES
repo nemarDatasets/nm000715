@@ -1,3 +1,7 @@
+1.0.25	2026-12-26
+	- Corrected the wavelengths, participant and event-file statements in README.md.
+	- Corrected the participant_id description and added group levels in participants.json; no recording, channel or event file changed.
+
 1.0.24	2026-12-25
 	- Removed sourcedata/ (original source files) and the references to it in README and code/.
 	- Replaced contact details and references to other records in code/ with placeholders.

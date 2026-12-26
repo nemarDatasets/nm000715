@@ -42,12 +42,12 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 - fNIRS recording files found by the census, by format: {'snirf': 469}. Only the snirf files were converted.
 - Other files in the release, not converted (file type: count, from the census inventory): {'csv': 28, 'xlsx': 4, 'm': 1}. They stay available from the source repository.
 - Tasks (BIDS task labels): ExpNovPatternCutting, LearningCurvePatternCutting, LongTermtESPatternCutting, ShortTermtESPatternCutting.
-- Wavelengths (census, nm): 760; 850.
+- Wavelengths (nm): 690 and 830 in 134 recordings (Expert-Novice and Learning_Curve); 760 and 850 in 335 recordings (Long-Term_tES and Short-Term_tES).
 - Signal type: raw CW light intensity (SNIRF dataType 1). channels.tsv type (NIRSCWAMPLITUDE) and units (n/a) come from the SNIRF dataType, because the source BIDS channels.tsv files state type 'UNKNOWN' and units 'unknown', which BIDS does not allow; the status column is the one stated by the source channels.tsv.
 
 ## Participants
 
-- participants.tsv lists the 60 converted subjects. Columns group come from the source participants.tsv or the recording file headers (60 subjects).
+- participants.tsv lists the 60 converted subjects. The group column gives the study each participant belongs to.
 - The release holds four studies (column group): Expert-Novice, Learning_Curve (FLS-trained S and control C), Long-Term_tES (Sham/tDCS/tRNS in the label), Short-Term_tES (crossover sham/tRNS, labels tESsubS*).
 - Wavelengths differ by study (from the SNIRF probe): Expert-Novice and Learning_Curve 690/830 nm, tES studies 760/850 nm.
 - Demographic tables (EN-LC_Demographics.xlsx, tES_Demography_Long_tDCS_tRNS_Sham.csv) are in the source release and were not merged.
@@ -76,7 +76,7 @@ Kamat, Anil, Eastmond, Condell, Gao, Yuanyuan, Nemani, Arun, Yanik, Erim, Cavuot
 
 ## Events
 
-- 6861 events over all runs, one events.tsv per run with events; trial_type is the stimulus name in the source file.
+- 6861 events over all runs, 468 events.tsv files for the 468 runs with events; trial_type is the stimulus name in the source file.
 - 315 stimulus rows repeat another row exactly (the source files carry duplicate stim groups, as Homer3 exports do); each event is listed once in events.tsv. The SNIRF files keep the source stim groups.
 - 14 placeholder stimulus entries (a condition with no trials stored as a single 0) are not events and are not listed.
 - trial_type 1 and 2 are the two stimulus codes stored in the source SNIRF files; their meaning is described in the associated paper. One recording (Learning_Curve S5, Retention) has no stimulus in the source.

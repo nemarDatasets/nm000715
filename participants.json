@@ -1,8 +1,14 @@
 {
   "participant_id": {
-    "Description": "BIDS subject label (source code kept when it is a plain code; otherwise replaced by p### to avoid identifying names)"
+    "Description": "BIDS participant label. It keeps the participant code published in the source release; the twelve Short-Term_tES participants carry the prefix tESsub so that they stay distinct from Learning_Curve participants with the same number."
   },
   "group": {
-    "Description": "Group as given in the source"
+    "Description": "Study of the source release the participant belongs to",
+    "Levels": {
+      "Expert-Novice": "Expert-Novice study",
+      "Learning_Curve": "Learning Curve study",
+      "Long-Term_tES": "Long-term transcranial electrical stimulation study",
+      "Short-Term_tES": "Short-term transcranial electrical stimulation study"
+    }
   }
 }
