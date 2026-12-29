@@ -1,3 +1,7 @@
+1.0.27	2026-12-28
+  - Marked six more channel rows in four recordings as bad (four at the detector ceiling, two with too little light), with the reason in the channel tables. No recording changed.
+  - Added code/qc/weak_channels.tsv with 154 weak channel rows to check; described both in the README.
+
 1.0.26	2026-12-26
   - Marked 42 channel rows without usable signal in 13 recordings as bad, with the reason in the channel tables.
   - README: described these channels and the 709 invalid values in sub-R10, which come from the source. No recording or event file changed.
