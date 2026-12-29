@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000715-blue)](https://doi.org/10.82901/nemar.nm000715)
+
 # Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)
 
 This BIDS-NIRS conversion contains 469 raw continuous-wave fNIRS recordings from 60 participants in four studies of laparoscopic pattern cutting. Participants cut marked gauze using laparoscopic tools while watching a monitor. The recordings total 141.2783 hours.
