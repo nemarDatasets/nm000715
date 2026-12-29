@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Assessment of Surgical TAsks Using Neuroimaging Dataset (ASTaUND)",
-  "description": "ASTaUND is a BIDS-NIRS conversion of 469 continuous-wave fNIRS recordings from 60 participants across four studies of laparoscopic pattern cutting. The studies cover expert versus novice comparison, a learning curve, and short-term and long-term transcranial electrical stimulation. Recordings cover prefrontal, supplementary motor and primary motor areas during surgical task performance, with event markers for trial starts and ends.",
-  "methods_description": "Expert/novice and learning curve studies used TechEn CW6 instruments (690 and 830 nm). The two stimulation studies used NIRx NIRScout instruments (760 and 850 nm, 7.8125 Hz). Participants cut marked gauze with laparoscopic tools while watching a monitor. The conversion preserved the original samples without filtering, cropping or resampling.",
+  "description": "ASTaUND is a BIDS-NIRS conversion of 469 continuous-wave fNIRS recordings from 60 participants across four studies of laparoscopic pattern cutting. The studies cover expert versus novice comparison, learning curve, and short-term and long-term transcranial electrical stimulation. Recordings span prefrontal, supplementary motor and primary motor areas and include event markers for cutting trials.",
+  "methods_description": "Expert/novice and learning curve studies used TechEn CW6 instruments (690 and 830 nm). The two stimulation studies used NIRx NIRScout instruments (760 and 850 nm, 7.8125 Hz). Participants cut marked gauze with laparoscopic tools while watching a monitor. Original samples were preserved without filtering or resampling, and channel quality was flagged in the channels tables.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,19 +30,25 @@
       "term": "fNIRS"
     },
     {
-      "term": "functional near-infrared spectroscopy"
-    },
-    {
       "term": "laparoscopic surgery"
     },
     {
-      "term": "surgical skill assessment"
+      "term": "pattern cutting"
     },
     {
       "term": "transcranial electrical stimulation"
     },
     {
       "term": "motor learning"
+    },
+    {
+      "term": "expertise"
+    },
+    {
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     }
   ],
   "related_identifiers": [
@@ -103,7 +109,7 @@
     "nirs"
   ],
   "sizes": [
-    "19.27 GB (1808 files)"
+    "9.30 GB (474 files)"
   ],
   "formats": [
     ".html",
@@ -116,5 +122,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "454457c59f17a491b50e01b83c20c4dab86a485856583b66d88d4106d782d81f"
+  "source_hash": "a146f25ddb8e7929e31c34c52cf48d627f5ffb610e90d30597a30b7dfc25ed22"
 }
